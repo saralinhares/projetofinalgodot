@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dbygmv8kpv3ht" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/2 - Autumn Forest/Terrain (16 x 16).png" id="2_kmqlg"]
 [ext_resource type="Texture2D" uid="uid://xelbuojb645o" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Terrain (16 x 16).png" id="3_kmqlg"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_kmqlg"]
+tile_data = PackedInt32Array(0, 589826, 3, 1, 655362, 3, 2, 786434, 3, 3, 851970, 3)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33cqm"]
 resource_name = "grassland"
 texture = ExtResource("1_v4u3g")
@@ -211,3 +214,4 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_33cqm")
 sources/1 = SubResource("TileSetAtlasSource_jtx2w")
 sources/2 = SubResource("TileSetAtlasSource_dh3w7")
+pattern_0 = SubResource("TileMapPattern_kmqlg")
