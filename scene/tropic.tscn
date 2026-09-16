@@ -81,7 +81,7 @@ motion_mirroring = Vector2(288, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ParallaxBackground/2-water" unique_id=875731761]
 texture_repeat = 2
-position = Vector2(-1, 4)
+position = Vector2(1, 8)
 scale = Vector2(1.0451388, 1.0673077)
 sprite_frames = SubResource("SpriteFrames_q16ir")
 autoplay = "default"
