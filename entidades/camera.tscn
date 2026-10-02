@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://gvglep3al64f"]
 
-[node name="Camera" type="Camera2D" unique_id=1011038266]
+[ext_resource type="Script" uid="uid://bwjcxcw5rb7ub" path="res://scripts/camera.gd" id="1_6p5s1"]
+
+[node name="Camera" type="Camera2D" unique_id=1841015937]
 limit_left = 0
-limit_top = -9999957
-limit_bottom = 251
+limit_top = 0
+limit_bottom = 208
 position_smoothing_enabled = true
+script = ExtResource("1_6p5s1")

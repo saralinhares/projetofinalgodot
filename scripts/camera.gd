@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 func get_target():
 	var nodes = get_tree().get_nodes_in_group("player")
 	if nodes.size() ==  0:
-		push_error("player not found")
+		push_error("player não encontrado")
 		return
 		
 	target = nodes[0]
