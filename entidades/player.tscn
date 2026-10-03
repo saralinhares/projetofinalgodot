@@ -112,6 +112,8 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=67448136 groups=["player"]]
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_le3lr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1300421052 groups=["player"]]

@@ -21,6 +21,7 @@ texture = ExtResource("1_rdgg4")
 1:5/0 = 0
 1:5/0/texture_origin = Vector2i(0, -3)
 3:5/0 = 0
+3:5/0/texture_origin = Vector2i(0, -1)
 5:5/0 = 0
 5:5/0/texture_origin = Vector2i(0, 5)
 6:5/0 = 0
@@ -36,8 +37,6 @@ texture = ExtResource("1_rdgg4")
 14:5/0 = 0
 16:5/0 = 0
 18:5/0 = 0
-1:1/size_in_atlas = Vector2i(3, 3)
-1:1/0 = 0
 5:1/size_in_atlas = Vector2i(3, 3)
 5:1/0 = 0
 5:1/0/texture_origin = Vector2i(0, 4)
@@ -45,6 +44,9 @@ texture = ExtResource("1_rdgg4")
 9:1/0 = 0
 9:1/0/texture_origin = Vector2i(0, 6)
 9:1/0/z_index = -1
+1:1/size_in_atlas = Vector2i(3, 3)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_17rxn"]
 texture = ExtResource("2_i8hgp")
@@ -81,6 +83,7 @@ texture = ExtResource("3_i8hgp")
 14:8/0 = 0
 1:1/size_in_atlas = Vector2i(4, 5)
 1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -1)
 12:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yq8tf"]
@@ -90,7 +93,7 @@ texture_region_size = Vector2i(16, 21)
 0:0/next_alternative_id = 2
 0:0/animation_separation = Vector2i(0, 1)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(-16, 16)
+0:0/0/texture_origin = Vector2i(-43, 17)
 
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_ll5lq")
