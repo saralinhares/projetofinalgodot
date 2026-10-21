@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://br34j4fae6c3y"]
+
+[ext_resource type="Script" uid="uid://bcny1mfl14bj4" path="res://entidades/moeda.gd" id="1_fpfuk"]
+[ext_resource type="Texture2D" uid="uid://bbov5kwxiopdd" path="res://sprites/Moeda dourada pixel art retrô.png" id="2_68nlj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1m08k"]
+radius = 12.0
+
+[node name="moeda" type="Area2D" unique_id=1625694862]
+script = ExtResource("1_fpfuk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=459631602]
+position = Vector2(-9.999992, -6.0000153)
+scale = Vector2(0.31339714, 0.28748006)
+texture = ExtResource("2_68nlj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=246504988]
+shape = SubResource("CircleShape2D_1m08k")

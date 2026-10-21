@@ -12,6 +12,7 @@
 [ext_resource type="TileSet" uid="uid://bn5315kxwubbg" path="res://scene/tiles/decoration.tres" id="10_gwku7"]
 [ext_resource type="Texture2D" uid="uid://dbygmv8kpv3ht" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/2 - Autumn Forest/Terrain (16 x 16).png" id="10_jxvlp"]
 [ext_resource type="PackedScene" uid="uid://dv3uvpu0pbntt" path="res://entidades/level_end.tscn" id="12_64es3"]
+[ext_resource type="Texture2D" uid="uid://bbov5kwxiopdd" path="res://sprites/Moeda dourada pixel art retrô.png" id="13_kmspj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jxvlp"]
 texture = ExtResource("10_jxvlp")
@@ -64,6 +65,10 @@ metadata/_edit_vertical_guides_ = [688.0]
 
 [node name="Player" parent="." unique_id=67448136 instance=ExtResource("1_qxlj4")]
 position = Vector2(10, 164)
+
+[node name="Camera" parent="Player" unique_id=1841015937 instance=ExtResource("9_jo4av")]
+position = Vector2(25, -93)
+limit_right = 688
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1223645070]
 
@@ -144,10 +149,6 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 208)
 
-[node name="Camera" parent="." unique_id=1841015937 instance=ExtResource("9_jo4av")]
-position = Vector2(35, 71)
-limit_right = 688
-
 [node name="tilemaps" type="Node" parent="." unique_id=773787912]
 
 [node name="faketerrain" type="TileMapLayer" parent="tilemaps" unique_id=1086701171]
@@ -170,5 +171,10 @@ next_level = "tropic"
 [node name="CollisionShape2D" parent="level_end" index="0" unique_id=159478057]
 position = Vector2(12, -95)
 shape = SubResource("RectangleShape2D_64es3")
+
+[node name="MoedaDouradaPixelArtRetrô" type="Sprite2D" parent="level_end" unique_id=2089816599]
+position = Vector2(-268, -21.999996)
+scale = Vector2(0.019138759, 0.015724687)
+texture = ExtResource("13_kmspj")
 
 [editable path="level_end"]
