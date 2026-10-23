@@ -172,7 +172,7 @@ next_level = "tropic"
 position = Vector2(12, -95)
 shape = SubResource("RectangleShape2D_64es3")
 
-[node name="MoedaDouradaPixelArtRetrô" type="Sprite2D" parent="level_end" unique_id=2089816599]
+[node name="moeda" type="Sprite2D" parent="level_end" unique_id=2089816599]
 position = Vector2(-268, -21.999996)
 scale = Vector2(0.019138759, 0.015724687)
 texture = ExtResource("13_kmspj")

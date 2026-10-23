@@ -52,6 +52,7 @@ motion_mirroring = Vector2(288, 0)
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/4-float-clouds" unique_id=1930603313]
 texture_repeat = 2
 position = Vector2(0, -2)
+scale = Vector2(1.2222222, 1)
 texture = ExtResource("5_34ia6")
 centered = false
 region_enabled = true
@@ -83,7 +84,7 @@ centered = false
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="ParallaxBackground/2-water" unique_id=1145365470]
 texture_repeat = 2
-position = Vector2(576.00006, 7)
+position = Vector2(588.00006, 11)
 scale = Vector2(1.0451386, 1.0384616)
 sprite_frames = SubResource("SpriteFrames_q16ir")
 autoplay = "default"
@@ -108,13 +109,13 @@ next_level = "forest"
 position = Vector2(17, -68)
 shape = SubResource("RectangleShape2D_d18o5")
 
-[node name="Camera" parent="." unique_id=1841015937 instance=ExtResource("9_34ia6")]
-position = Vector2(46, 128)
-limit_top = -3
-limit_right = 900
-limit_bottom = 205
-
 [node name="Player" parent="." unique_id=67448136 instance=ExtResource("1_bmxgx")]
 position = Vector2(-1, 162)
+
+[node name="Camera" parent="Player" unique_id=1841015937 instance=ExtResource("9_34ia6")]
+position = Vector2(47, -34)
+limit_top = -500
+limit_right = 900
+limit_bottom = 205
 
 [editable path="level_end"]
