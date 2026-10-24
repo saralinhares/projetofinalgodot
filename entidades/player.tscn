@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://bvcqaqow7c6ul" path="res://scripts/player.gd" id="1_le3lr"]
 [ext_resource type="Texture2D" uid="uid://cyfht6ddd4ku7" path="res://sprites/1 - Penguin/Idle (16 x 16).png" id="2_11m8g"]
 [ext_resource type="Texture2D" uid="uid://cootcn5hiiolc" path="res://sprites/1 - Penguin/Ducking (16 x 16).png" id="2_opfg8"]
+[ext_resource type="Texture2D" uid="uid://cygux507yo0fj" path="res://sprites/1 - Penguin/Hurt (16 x 16).png" id="2_s8mye"]
 [ext_resource type="Texture2D" uid="uid://bl5xjupvmaw2r" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="3_0p7bn"]
 [ext_resource type="Texture2D" uid="uid://bp5s5ehmocwlj" path="res://sprites/1 - Penguin/Falling (16 x 16).png" id="3_2qu0p"]
+[ext_resource type="Texture2D" uid="uid://d2rtmbid026fo" path="res://sprites/1 - Penguin/Lying_On_Ground (16 x 16).png" id="3_kd8fs"]
 [ext_resource type="Texture2D" uid="uid://b010le5fdxt4v" path="res://sprites/1 - Penguin/Waddling (16 x 16).png" id="3_kp4u0"]
+[ext_resource type="Texture2D" uid="uid://csermfdd7s5wd" path="res://sprites/1 - Penguin/Belly_Sliding (16 x 16).png" id="6_7y4ih"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7xb8y"]
 radius = 5.0
@@ -35,6 +38,18 @@ region = Rect2(64, 0, 16, 16)
 atlas = ExtResource("3_0p7bn")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7jkh"]
+atlas = ExtResource("6_7y4ih")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq7hh"]
+atlas = ExtResource("6_7y4ih")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bqy4"]
+atlas = ExtResource("6_7y4ih")
+region = Rect2(32, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7y4ih"]
 atlas = ExtResource("3_kp4u0")
 region = Rect2(0, 0, 16, 16)
@@ -61,6 +76,17 @@ region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_m4a1r"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s8mye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kd8fs")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_opfg8")
@@ -107,6 +133,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_l7jkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq7hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bqy4")
+}],
+"loop": 1,
+"name": &"slide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_7y4ih")
 }, {
 "duration": 1.0,
@@ -129,6 +169,9 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4a1r"]
+size = Vector2(12, 13)
+
 [node name="Player" type="CharacterBody2D" unique_id=67448136 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
@@ -143,5 +186,14 @@ z_index = 1
 texture_filter = 1
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"fall"
+animation = &"dead"
 autoplay = "idle"
+
+[node name="hitbox" type="Area2D" parent="." unique_id=422111687]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1602923103]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_m4a1r")
+debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

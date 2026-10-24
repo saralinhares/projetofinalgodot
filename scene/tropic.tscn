@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bwyganf5tnb8r" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Background parts/2 - Waters_version_2.png" id="8_ei81g"]
 [ext_resource type="PackedScene" uid="uid://gvglep3al64f" path="res://entidades/camera.tscn" id="9_34ia6"]
 [ext_resource type="PackedScene" uid="uid://dv3uvpu0pbntt" path="res://entidades/level_end.tscn" id="10_d18o5"]
+[ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="11_t8vtq"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q16ir"]
 animations = [{
@@ -117,5 +118,8 @@ position = Vector2(47, -34)
 limit_top = -500
 limit_right = 900
 limit_bottom = 205
+
+[node name="skeleton" parent="." unique_id=1008980153 instance=ExtResource("11_t8vtq")]
+position = Vector2(65, 168)
 
 [editable path="level_end"]
