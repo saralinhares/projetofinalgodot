@@ -78,17 +78,6 @@ region = Rect2(80, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_s8mye")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_kd8fs")
-}],
-"loop": 0,
-"name": &"dead",
-"speed": 2.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("2_opfg8")
 }],
 "loop": 1,
@@ -102,6 +91,17 @@ animations = [{
 "loop": 1,
 "name": &"fall",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_s8mye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kd8fs")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -186,7 +186,7 @@ z_index = 1
 texture_filter = 1
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"dead"
+animation = &"hurt"
 autoplay = "idle"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
