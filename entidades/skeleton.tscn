@@ -117,6 +117,7 @@ size = Vector2(13, 26)
 
 [node name="skeleton" type="CharacterBody2D" unique_id=1008980153]
 collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_xcld6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=134989163]
@@ -133,3 +134,11 @@ shape = SubResource("CapsuleShape2D_q16ir")
 position = Vector2(1.5, 3)
 shape = SubResource("RectangleShape2D_q16ir")
 debug_color = Color(0.9986034, 5.3328873e-05, 0.7357808, 0.41960785)
+
+[node name="walldetector" type="RayCast2D" parent="." unique_id=1410988598]
+position = Vector2(1, 14)
+target_position = Vector2(11, 0)
+
+[node name="grounddetector" type="RayCast2D" parent="." unique_id=1504821179]
+position = Vector2(12, 0)
+target_position = Vector2(0, 19)

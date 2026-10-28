@@ -7,12 +7,18 @@ enum SkeletonState {
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: Area2D = $hitbox
+@onready var walldetector: RayCast2D = $walldetector
+@onready var grounddetector: RayCast2D = $grounddetector
 
-const SPEED = 300.0
+
+
+const SPEED = 10.0
 const JUMP_VELOCITY = -400.0
 
 
 var status: SkeletonState
+
+var direction = 1
 
 func _ready() -> void:
 	go_to_walk_state()
@@ -38,10 +44,21 @@ func go_to_hurt_state():
 	status = SkeletonState.hurt
 	anim.play("hurt")
 	hitbox.process_mode = Node.PROCESS_MODE_DISABLED
+	velocity = Vector2.ZERO
 	
 	
 func walk_state(_delta):
-	pass
+	velocity.x = SPEED * direction
+	
+	if walldetector.is_colliding():
+		scale.x *= -1
+		direction *= -1
+		
+	if not grounddetector.is_colliding():
+		scale.x *= -1
+		direction *= -1
+
+		
 	
 func hurt_state(_delta):
 	pass

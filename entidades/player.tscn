@@ -190,6 +190,8 @@ animation = &"hurt"
 autoplay = "idle"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
+collision_layer = 2
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1602923103]
 position = Vector2(0, 0.5)
