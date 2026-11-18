@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://gvglep3al64f" path="res://entidades/camera.tscn" id="9_34ia6"]
 [ext_resource type="PackedScene" uid="uid://dv3uvpu0pbntt" path="res://entidades/level_end.tscn" id="10_d18o5"]
 [ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="11_t8vtq"]
+[ext_resource type="PackedScene" uid="uid://bphlk02sm24n2" path="res://entidades/moving_platform.tscn" id="12_ei81g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_q16ir"]
 animations = [{
@@ -121,5 +122,12 @@ limit_bottom = 205
 
 [node name="skeleton" parent="." unique_id=1008980153 instance=ExtResource("11_t8vtq")]
 position = Vector2(65, 168)
+
+[node name="moving_platform" parent="." unique_id=460426475 instance=ExtResource("12_ei81g")]
+position = Vector2(639, 135)
+
+[node name="moving_platform2" parent="." unique_id=1655877397 instance=ExtResource("12_ei81g")]
+position = Vector2(766, 175)
+move_horizontal = false
 
 [editable path="level_end"]
