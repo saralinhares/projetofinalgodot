@@ -12,6 +12,7 @@ enum PlayerState{
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var reloadtimer: Timer = $reloadtimer
 
 @export var max_speed = 180.0
 @export var acceleration = 400
@@ -92,6 +93,7 @@ func go_to_hurt_state():
 	status = PlayerState.hurt
 	anim.play("hurt")
 	velocity = Vector2.ZERO
+	reloadtimer.start()
 	
 func idle_state(delta):
 	move(delta)
@@ -216,3 +218,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		#player morre
 		if status != PlayerState.hurt:
 			go_to_hurt_state()
+
+
+func _on_reloadtimer_timeout() -> void:
+	get_tree().reload_current_scene()

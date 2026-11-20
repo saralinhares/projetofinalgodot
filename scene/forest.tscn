@@ -12,8 +12,10 @@
 [ext_resource type="TileSet" uid="uid://bn5315kxwubbg" path="res://scene/tiles/decoration.tres" id="10_gwku7"]
 [ext_resource type="Texture2D" uid="uid://dbygmv8kpv3ht" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/2 - Autumn Forest/Terrain (16 x 16).png" id="10_jxvlp"]
 [ext_resource type="PackedScene" uid="uid://dv3uvpu0pbntt" path="res://entidades/level_end.tscn" id="12_64es3"]
-[ext_resource type="Texture2D" uid="uid://bbov5kwxiopdd" path="res://sprites/Moeda dourada pixel art retrô.png" id="13_kmspj"]
+[ext_resource type="PackedScene" uid="uid://c3j5opb23vb6n" path="res://entidades/coin.tscn" id="14_boiax"]
 [ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="14_ja8kk"]
+[ext_resource type="PackedScene" uid="uid://bphlk02sm24n2" path="res://entidades/moving_platform.tscn" id="15_boiax"]
+[ext_resource type="Texture2D" uid="uid://durjghusybug" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="16_0xhum"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jxvlp"]
 texture = ExtResource("10_jxvlp")
@@ -61,8 +63,16 @@ sources/0 = SubResource("TileSetAtlasSource_jxvlp")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64es3"]
 size = Vector2(20, 209)
 
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_q16ir"]
+frames = 4
+frame_0/texture = ExtResource("16_0xhum")
+frame_1/texture = ExtResource("16_0xhum")
+frame_1/duration = 1.0
+frame_2/duration = 1.0
+frame_3/duration = 1.0
+
 [node name="forest" type="Node2D" unique_id=1210657523]
-metadata/_edit_vertical_guides_ = [688.0]
+metadata/_edit_vertical_guides_ = [823.0, 7.0]
 
 [node name="Player" parent="." unique_id=67448136 instance=ExtResource("1_qxlj4")]
 position = Vector2(14, 184)
@@ -158,11 +168,11 @@ tile_map_data = PackedByteArray("AAAeAAkAAAAFAAIAAAAeAAoAAAAFAAIAAAAdAAkAAAADAAQ
 tile_set = SubResource("TileSet_m4a1r")
 
 [node name="decoration" type="TileMapLayer" parent="tilemaps" unique_id=780113625]
-tile_map_data = PackedByteArray("AAAoAAsAAAADAAUAAAA=")
+tile_map_data = PackedByteArray("AAAxAAsAAwADAAUAAAA=")
 tile_set = ExtResource("10_gwku7")
 
 [node name="terrain" type="TileMapLayer" parent="tilemaps" unique_id=691910818]
-tile_map_data = PackedByteArray("AAAAAAwAAQACAAMAAAABAAwAAQACAAMAAAACAAwAAQACAAMAAAADAAwAAQACAAMAAAAEAAwAAQACAAMAAAAFAAwAAQADAAMAAAAGAAwAAQAEAAUAAAAHAAwAAQAEAAUAAAAIAAwAAQAEAAUAAAAJAAwAAQAEAAUAAAAKAAwAAQAFAAMAAAALAAwAAQACAAMAAAAMAAwAAQACAAMAAAANAAwAAQACAAMAAAAOAAwAAQACAAMAAAAPAAwAAQACAAMAAAAQAAwAAQACAAMAAAARAAwAAQADAAMAAAASAAwAAQAEAAQAAAAUAAwAAQAEAAQAAAAVAAwAAQAEAAQAAAAWAAwAAQAEAAQAAAAXAAwAAQAEAAQAAAAdAAwAAQAEAAQAAAAeAAwAAQAFAAMAAAAfAAwAAQACAAMAAAAgAAwAAQACAAMAAAAhAAwAAQACAAMAAAAiAAwAAQACAAMAAAAjAAwAAQACAAMAAAAkAAwAAQACAAMAAAAlAAwAAQACAAMAAAAmAAwAAQACAAMAAAAnAAwAAQACAAMAAAAoAAwAAQACAAMAAAApAAwAAQACAAMAAAAqAAwAAQACAAMAAAArAAwAAQACAAMAAAAsAAwAAQACAAMAAAAtAAwAAQACAAMAAAAuAAwAAQACAAMAAAAvAAwAAQACAAMAAAAwAAwAAQACAAMAAAAxAAwAAQACAAMAAAAyAAwAAQACAAMAAAAzAAwAAQACAAMAAAA0AAwAAQACAAMAAAAXAAYAAQABAAMAAAAYAAYAAQACAAMAAAAZAAYAAQACAAMAAAAXAAcAAQADAAUAAAATAAwAAQAEAAQAAAATAAoAAQACAAMAAAAUAAgAAQABAAMAAAAVAAgAAQACAAMAAAAWAAgAAQACAAMAAAAUAAkAAQADAAUAAAAUAAoAAQADAAMAAAAXAAgAAQADAAMAAAAaAAYAAQACAAMAAAAbAAYAAQACAAMAAAAcAAYAAQACAAMAAAAdAAYAAQACAAMAAAAeAAYAAQAHAAMAAAARAAsAAQADAAUAAAASAAsAAQAEAAMAAAARAAoAAQABAAMAAAASAAoAAQACAAMAAAAeAAcAAQAFAAUAAAAeAAgAAQAFAAUAAAAZAAcAAQAEAAQAAAAYAAcAAQAEAAQAAAAYAAgAAQAEAAQAAAAYAAkAAQAFAAUAAAAXAAkAAQAEAAQAAAAWAAkAAQAEAAQAAAAVAAkAAQAEAAQAAAAVAAoAAQAEAAQAAAAVAAsAAQAEAAQAAAAUAAsAAQAEAAQAAAATAAsAAQAEAAQAAAAWAAsAAQAEAAQAAAAWAAoAAQAEAAQAAAAXAAoAAQAEAAQAAAAXAAsAAQAEAAQAAAAYAAsAAQAFAAMAAAAYAAoAAQAFAAUAAAAaAAcAAQAEAAQAAAAbAAcAAQAEAAQAAAAcAAcAAQAEAAQAAAAdAAcAAQAEAAQAAAAdAAgAAQAEAAQAAAAYAAwAAQADAAQAAAAZAAwAAQADAAQAAAAaAAwAAQADAAQAAAAbAAwAAQADAAQAAAAcAAwAAQADAAQAAAAZAAsAAQACAAMAAAAaAAsAAQACAAMAAAAbAAsAAQACAAMAAAAcAAsAAQADAAMAAAAZAAgAAQACAAQAAAAaAAgAAQACAAQAAAAbAAgAAQACAAQAAAAcAAgAAQADAAQAAAAdAAsAAQAEAAQAAAAeAAsAAQAFAAUAAAAKAAoAAQAHAAMAAAAKAAsAAQAFAAUAAAAJAAoAAQACAAMAAAAIAAoAAQACAAMAAAAHAAoAAQACAAMAAAAGAAoAAQACAAMAAAAFAAoAAQABAAMAAAAFAAsAAQADAAUAAAAGAAsAAQAEAAUAAAAHAAsAAQAEAAUAAAAIAAsAAQAEAAUAAAAJAAsAAQAEAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAAwAAQACAAMAAAABAAwAAQACAAMAAAACAAwAAQACAAMAAAADAAwAAQACAAMAAAAEAAwAAQACAAMAAAAFAAwAAQADAAMAAAAGAAwAAQAEAAUAAAAHAAwAAQAEAAUAAAAIAAwAAQAEAAUAAAAJAAwAAQAEAAUAAAAKAAwAAQAFAAMAAAALAAwAAQACAAMAAAAMAAwAAQACAAMAAAANAAwAAQACAAMAAAAOAAwAAQACAAMAAAAPAAwAAQACAAMAAAAQAAwAAQACAAMAAAARAAwAAQADAAMAAAASAAwAAQAEAAQAAAAUAAwAAQAEAAQAAAAVAAwAAQAEAAQAAAAWAAwAAQAEAAQAAAAXAAwAAQAEAAQAAAAdAAwAAQAEAAQAAAAeAAwAAQAFAAMAAAAfAAwAAQACAAMAAAAgAAwAAQACAAMAAAAhAAwAAQACAAMAAAAiAAwAAQACAAMAAAAjAAwAAQACAAMAAAAkAAwAAQACAAMAAAAlAAwAAQACAAMAAAAmAAwAAQACAAMAAAAnAAwAAQACAAMAAAAoAAwAAQACAAMAAAApAAwAAQACAAMAAAAqAAwAAQACAAMAAAArAAwAAQACAAMAAAAsAAwAAQACAAMAAAAtAAwAAQACAAMAAAAuAAwAAQACAAMAAAAvAAwAAQACAAMAAAAwAAwAAQACAAMAAAAxAAwAAQACAAMAAAAyAAwAAQACAAMAAAAzAAwAAQACAAMAAAA0AAwAAQACAAMAAAAXAAYAAQABAAMAAAAYAAYAAQACAAMAAAAZAAYAAQACAAMAAAAXAAcAAQADAAUAAAATAAwAAQAEAAQAAAATAAoAAQACAAMAAAAUAAgAAQABAAMAAAAVAAgAAQACAAMAAAAWAAgAAQACAAMAAAAUAAkAAQADAAUAAAAUAAoAAQADAAMAAAAXAAgAAQADAAMAAAAaAAYAAQACAAMAAAAbAAYAAQACAAMAAAAcAAYAAQACAAMAAAAdAAYAAQACAAMAAAAeAAYAAQAHAAMAAAARAAsAAQADAAUAAAASAAsAAQAEAAMAAAARAAoAAQABAAMAAAASAAoAAQACAAMAAAAeAAcAAQAFAAUAAAAeAAgAAQAFAAUAAAAZAAcAAQAEAAQAAAAYAAcAAQAEAAQAAAAYAAgAAQAEAAQAAAAYAAkAAQAFAAUAAAAXAAkAAQAEAAQAAAAWAAkAAQAEAAQAAAAVAAkAAQAEAAQAAAAVAAoAAQAEAAQAAAAVAAsAAQAEAAQAAAAUAAsAAQAEAAQAAAATAAsAAQAEAAQAAAAWAAsAAQAEAAQAAAAWAAoAAQAEAAQAAAAXAAoAAQAEAAQAAAAXAAsAAQAEAAQAAAAYAAsAAQAFAAMAAAAYAAoAAQAFAAUAAAAaAAcAAQAEAAQAAAAbAAcAAQAEAAQAAAAcAAcAAQAEAAQAAAAdAAcAAQAEAAQAAAAdAAgAAQAEAAQAAAAYAAwAAQADAAQAAAAZAAwAAQADAAQAAAAaAAwAAQADAAQAAAAbAAwAAQADAAQAAAAcAAwAAQADAAQAAAAZAAsAAQACAAMAAAAaAAsAAQACAAMAAAAbAAsAAQACAAMAAAAcAAsAAQADAAMAAAAZAAgAAQACAAQAAAAaAAgAAQACAAQAAAAbAAgAAQACAAQAAAAcAAgAAQADAAQAAAAdAAsAAQAEAAQAAAAeAAsAAQAFAAUAAAAKAAoAAQAHAAMAAAAKAAsAAQAFAAUAAAAJAAoAAQACAAMAAAAIAAoAAQACAAMAAAAHAAoAAQACAAMAAAAGAAoAAQACAAMAAAAFAAoAAQABAAMAAAAFAAsAAQADAAUAAAAGAAsAAQAEAAUAAAAHAAsAAQAEAAUAAAAIAAsAAQAEAAUAAAAJAAsAAQAEAAUAAAAMAAgAAQAJAAMAAAANAAgAAQAKAAMAAAAOAAgAAQANAAMAAAARAAYAAQAJAAMAAAASAAYAAQAKAAMAAAATAAYAAQANAAMAAAA=")
 tile_set = ExtResource("2_jo4av")
 
 [node name="level_end" parent="." unique_id=1831387439 instance=ExtResource("12_64es3")]
@@ -170,13 +180,8 @@ position = Vector2(692, 184)
 next_level = "tropic"
 
 [node name="CollisionShape2D" parent="level_end" index="0" unique_id=159478057]
-position = Vector2(12, -95)
+position = Vector2(149, -94)
 shape = SubResource("RectangleShape2D_64es3")
-
-[node name="moeda" type="Sprite2D" parent="level_end" unique_id=2089816599]
-position = Vector2(-268, -21.999996)
-scale = Vector2(0.019138759, 0.015724687)
-texture = ExtResource("13_kmspj")
 
 [node name="skeleton3" parent="." unique_id=247191283 instance=ExtResource("14_ja8kk")]
 position = Vector2(283, 143)
@@ -186,5 +191,63 @@ position = Vector2(205, 177)
 
 [node name="skeleton2" parent="." unique_id=1008980153 instance=ExtResource("14_ja8kk")]
 position = Vector2(103, 143)
+
+[node name="coins" type="Node2D" parent="." unique_id=266292513]
+
+[node name="coin" parent="coins" unique_id=986312056 instance=ExtResource("14_boiax")]
+position = Vector2(126, 148)
+
+[node name="coin2" parent="coins" unique_id=978407989 instance=ExtResource("14_boiax")]
+position = Vector2(349, 113)
+
+[node name="coin3" parent="coins" unique_id=887547831 instance=ExtResource("14_boiax")]
+position = Vector2(303, 149)
+
+[node name="coin4" parent="coins" unique_id=86981829 instance=ExtResource("14_boiax")]
+position = Vector2(614, 176)
+
+[node name="coin5" parent="coins" unique_id=912597341 instance=ExtResource("14_boiax")]
+position = Vector2(425, 162)
+
+[node name="coin6" parent="coins" unique_id=203177941 instance=ExtResource("14_boiax")]
+position = Vector2(296, 84)
+
+[node name="coin7" parent="coins" unique_id=1716165844 instance=ExtResource("14_boiax")]
+position = Vector2(213, 116)
+
+[node name="coin8" parent="coins" unique_id=1887786849 instance=ExtResource("14_boiax")]
+position = Vector2(48, 181)
+
+[node name="moving_platform" parent="." unique_id=460426475 instance=ExtResource("15_boiax")]
+position = Vector2(575, 129)
+
+[node name="hud" type="CanvasLayer" parent="." unique_id=633950075]
+
+[node name="control" type="Control" parent="hud" unique_id=815973745]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="container" type="MarginContainer" parent="hud/control" unique_id=1328127941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="coinscontainer" type="HBoxContainer" parent="hud/control/container" unique_id=1481303236]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="coins counter" type="Label" parent="hud/control/container/coinscontainer" unique_id=585048041]
+layout_mode = 2
+
+[node name="coinsicon" type="TextureRect" parent="hud/control/container/coinscontainer" unique_id=1061541220]
+layout_mode = 2
+texture = SubResource("AnimatedTexture_q16ir")
 
 [editable path="level_end"]

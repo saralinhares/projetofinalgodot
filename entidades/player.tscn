@@ -198,4 +198,7 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_m4a1r")
 debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
 
+[node name="reloadtimer" type="Timer" parent="." unique_id=1519212286]
+
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="reloadtimer" to="." method="_on_reloadtimer_timeout"]

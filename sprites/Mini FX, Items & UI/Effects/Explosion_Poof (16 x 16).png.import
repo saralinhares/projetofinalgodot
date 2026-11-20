@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbov5kwxiopdd"
-path="res://.godot/imported/Moeda dourada pixel art retrô.png-71fc9587387a2f2400619c5bd3c6bfbd.ctex"
+uid="uid://bdn1de0ohl8cw"
+path="res://.godot/imported/Explosion_Poof (16 x 16).png-3f34ac927876d26d514bd8ecf36fb7c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Moeda dourada pixel art retrô.png"
-dest_files=["res://.godot/imported/Moeda dourada pixel art retrô.png-71fc9587387a2f2400619c5bd3c6bfbd.ctex"]
+source_file="res://sprites/Mini FX, Items & UI/Effects/Explosion_Poof (16 x 16).png"
+dest_files=["res://.godot/imported/Explosion_Poof (16 x 16).png-3f34ac927876d26d514bd8ecf36fb7c3.ctex"]
 
 [params]
 
