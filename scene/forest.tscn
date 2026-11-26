@@ -66,7 +66,6 @@ size = Vector2(20, 209)
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_q16ir"]
 frames = 4
 frame_0/texture = ExtResource("16_0xhum")
-frame_1/texture = ExtResource("16_0xhum")
 frame_1/duration = 1.0
 frame_2/duration = 1.0
 frame_3/duration = 1.0

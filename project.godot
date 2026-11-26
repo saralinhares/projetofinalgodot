@@ -29,6 +29,8 @@ window/stretch/mode="canvas_items"
 [global_group]
 
 player=""
+enemies=""
+lethalarea=""
 
 [input]
 
@@ -64,6 +66,7 @@ duck={
 2d_physics/layer_2="player"
 2d_physics/layer_3="enemies"
 2d_physics/layer_4="level_"
+2d_physics/layer_5="lethal_area"
 
 [physics]
 

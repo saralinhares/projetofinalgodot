@@ -42,7 +42,9 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="spinningbone" type="Area2D" unique_id=1164420195]
+[node name="spinningbone" type="Area2D" unique_id=1164420195 groups=["lethalarea"]]
+collision_layer = 16
+collision_mask = 3
 script = ExtResource("1_vein7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=284095144]
@@ -52,3 +54,12 @@ shape = SubResource("CircleShape2D_q16ir")
 sprite_frames = SubResource("SpriteFrames_5ufdw")
 autoplay = "default"
 frame_progress = 0.45418552
+
+[node name="selfdestructtimer" type="Timer" parent="." unique_id=1863832089]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="selfdestructtimer" to="." method="_on_selfdestructtimer_timeout"]

@@ -85,7 +85,7 @@ script = ExtResource("1_tvpf3")
 position = Vector2(0.49999976, -2)
 scale = Vector2(0.6875, 0.75)
 sprite_frames = SubResource("SpriteFrames_5ufdw")
-animation = &"collect"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=410255985]
