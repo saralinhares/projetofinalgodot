@@ -15,7 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://c3j5opb23vb6n" path="res://entidades/coin.tscn" id="14_boiax"]
 [ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="14_ja8kk"]
 [ext_resource type="PackedScene" uid="uid://bphlk02sm24n2" path="res://entidades/moving_platform.tscn" id="15_boiax"]
-[ext_resource type="Texture2D" uid="uid://durjghusybug" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="16_0xhum"]
+[ext_resource type="Script" uid="uid://div8p1m1rrvne" path="res://scripts/hud_manager.gd" id="16_kuygm"]
+[ext_resource type="Texture2D" uid="uid://cl1gttfi1ypc7" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/00_Coin-Sprites.png" id="16_ysu3w"]
+[ext_resource type="Texture2D" uid="uid://c4eumspaa1oqi" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/01_Coin-Sprites.png" id="17_dki5c"]
+[ext_resource type="Texture2D" uid="uid://banlpa7bmkqsx" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/02_Coin-Sprites.png" id="18_cvgm6"]
+[ext_resource type="Texture2D" uid="uid://bg6y1ytx0og2w" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/03_Coin-Sprites.png" id="19_kuygm"]
+[ext_resource type="FontFile" uid="uid://btd858bq7gjk7" path="res://fonts/fonte/RevMiniPixel.ttf" id="20_dki5c"]
+[ext_resource type="Texture2D" uid="uid://bl5xjupvmaw2r" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="22_xw4on"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jxvlp"]
 texture = ExtResource("10_jxvlp")
@@ -63,11 +69,15 @@ sources/0 = SubResource("TileSetAtlasSource_jxvlp")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64es3"]
 size = Vector2(20, 209)
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_q16ir"]
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_dki5c"]
 frames = 4
-frame_0/texture = ExtResource("16_0xhum")
+speed_scale = 3.0
+frame_0/texture = ExtResource("16_ysu3w")
+frame_1/texture = ExtResource("17_dki5c")
 frame_1/duration = 1.0
+frame_2/texture = ExtResource("18_cvgm6")
 frame_2/duration = 1.0
+frame_3/texture = ExtResource("19_kuygm")
 frame_3/duration = 1.0
 
 [node name="forest" type="Node2D" unique_id=1210657523]
@@ -153,7 +163,7 @@ motion_mirroring = Vector2(288, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/1" unique_id=1874490898]
 texture_repeat = 2
-position = Vector2(3, -13)
+position = Vector2(2, -12)
 texture = ExtResource("8_boiax")
 centered = false
 region_enabled = true
@@ -227,26 +237,123 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("16_kuygm")
 
 [node name="container" type="MarginContainer" parent="hud/control" unique_id=1328127941]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 10.0
+offset_right = 4.0
+offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
 
 [node name="coinscontainer" type="HBoxContainer" parent="hud/control/container" unique_id=1481303236]
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 0
-
-[node name="coins counter" type="Label" parent="hud/control/container/coinscontainer" unique_id=585048041]
-layout_mode = 2
 
 [node name="coinsicon" type="TextureRect" parent="hud/control/container/coinscontainer" unique_id=1061541220]
 layout_mode = 2
-texture = SubResource("AnimatedTexture_q16ir")
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AnimatedTexture_dki5c")
+
+[node name="coins counter" type="Label" parent="hud/control/container/coinscontainer" unique_id=585048041]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "0000"
+vertical_alignment = 1
+
+[node name="timercontainer" type="HBoxContainer" parent="hud/control/container" unique_id=1695120404]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="timerlabel" type="Label" parent="hud/control/container/timercontainer" unique_id=1377721393]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "TIME:"
+vertical_alignment = 1
+
+[node name="timercounter" type="Label" parent="hud/control/container/timercontainer" unique_id=1806506011]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "00:00"
+vertical_alignment = 1
+
+[node name="scorecontainer" type="HBoxContainer" parent="hud/control/container" unique_id=394952304]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="scorelabel" type="Label" parent="hud/control/container/scorecontainer" unique_id=1742619537]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "SCORE:"
+vertical_alignment = 1
+
+[node name="scorecounter" type="Label" parent="hud/control/container/scorecontainer" unique_id=1501813580]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+vertical_alignment = 1
+
+[node name="lifecontainer" type="HBoxContainer" parent="hud/control/container" unique_id=292041388]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="lifeicon" type="TextureRect" parent="hud/control/container/lifecontainer" unique_id=936479144]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("22_xw4on")
+
+[node name="lifeseparator" type="Label" parent="hud/control/container/lifecontainer" unique_id=89352167]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "X
+"
+vertical_alignment = 1
+
+[node name="lifecounter" type="Label" parent="hud/control/container/lifecontainer" unique_id=487696833]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("20_dki5c")
+theme_override_font_sizes/font_size = 8
+text = "03
+"
+vertical_alignment = 1
 
 [editable path="level_end"]

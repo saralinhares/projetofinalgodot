@@ -25,7 +25,8 @@ var jump_count = 0
 @export var max_jump_count = 2
 var direction = 0
 var status: PlayerState
-
+@export var player_life := 10
+var knockback_vector := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -194,6 +195,9 @@ func update_direction():
 		anim.flip_h = true
 	elif direction > 0:
 		anim.flip_h = false
+		
+	if knockback_vector != Vector2.ZERO:
+		velocity = knockback_vector
 	
 func can_jump() -> bool:
 	return jump_count < max_jump_count
@@ -229,6 +233,12 @@ func hit_enemy(area: Area2D):
 	
 func hit_lethal_area():
 	go_to_hurt_state()
+	
+func take_damage():
+	if player_life > 0:
+		player_life -= 1
+	else:
+		queue_free()
 
 
 func _on_reloadtimer_timeout() -> void:

@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_opfg8")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"duck",
 "speed": 5.0
 }, {
@@ -186,7 +186,7 @@ z_index = 1
 texture_filter = 1
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"hurt"
+animation = &"fall"
 autoplay = "idle"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
@@ -199,6 +199,16 @@ shape = SubResource("RectangleShape2D_m4a1r")
 debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
 
 [node name="reloadtimer" type="Timer" parent="." unique_id=1519212286]
+
+[node name="ray_right" type="RayCast2D" parent="." unique_id=1453299947]
+position = Vector2(6, 0)
+target_position = Vector2(4, 0)
+collision_mask = 4
+
+[node name="ray_left" type="RayCast2D" parent="." unique_id=1246815921]
+position = Vector2(-6, 0)
+target_position = Vector2(-4, 0)
+collision_mask = 4
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="reloadtimer" to="." method="_on_reloadtimer_timeout"]

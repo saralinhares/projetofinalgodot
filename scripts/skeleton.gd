@@ -14,6 +14,8 @@ const SPINNINGBONE = preload("uid://dud3517kh27h8")
 @onready var playerdetector: RayCast2D = $playerdetector
 @onready var bonestartposition: Node2D = $bonestartposition
 
+@export var enemy_score := 100
+
 
 
 const SPEED = 10.0
@@ -86,6 +88,7 @@ func hurt_state(_delta):
 	
 func take_damage():
 	go_to_hurt_state()
+	Globals.score += enemy_score
 	
 func throw_bone():
 	var new_bone = SPINNINGBONE.instantiate()
