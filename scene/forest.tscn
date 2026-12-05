@@ -81,8 +81,11 @@ frame_2/duration = 1.0
 frame_3/texture = ExtResource("19_kuygm")
 frame_3/duration = 1.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
+size = Vector2(20, 213)
+
 [node name="forest" type="Node2D" unique_id=1210657523]
-metadata/_edit_vertical_guides_ = [823.0, 7.0]
+metadata/_edit_vertical_guides_ = [832.0, 7.0]
 
 [node name="Player" parent="." unique_id=67448136 instance=ExtResource("1_qxlj4")]
 position = Vector2(14, 184)
@@ -193,7 +196,7 @@ tile_map_data = PackedByteArray("AAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAA
 tile_set = ExtResource("12_xw4on")
 
 [node name="level_end" parent="." unique_id=1831387439 instance=ExtResource("12_64es3")]
-position = Vector2(692, 184)
+position = Vector2(706, 196)
 next_level = "tropic"
 
 [node name="CollisionShape2D" parent="level_end" index="0" unique_id=159478057]
@@ -360,5 +363,12 @@ theme_override_font_sizes/font_size = 8
 text = "03
 "
 vertical_alignment = 1
+
+[node name="limit" type="StaticBody2D" parent="." unique_id=249670093]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="limit" unique_id=59594840]
+position = Vector2(-9, 95)
+shape = SubResource("RectangleShape2D_q16ir")
 
 [editable path="level_end"]

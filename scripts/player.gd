@@ -7,12 +7,15 @@ enum PlayerState{
 	fall,
 	duck,
 	slide,
+	wall,
 	hurt
 }
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var hitbox_collision_shape: CollisionShape2D = $hitbox/CollisionShape2D
+@onready var ray_right: RayCast2D = $ray_right
+@onready var ray_left: RayCast2D = $ray_left
 
 @onready var reloadtimer: Timer = $reloadtimer
 
@@ -20,6 +23,8 @@ enum PlayerState{
 @export var acceleration = 400
 @export var deceleration = 400
 @export var slide_deceleration = 100
+@export var wall_acceleration = 40
+@export var wall_jump_velocity = 240
 
 const JUMP_VELOCITY = -300.0
 
@@ -35,9 +40,6 @@ func _ready() -> void:
 	go_to_idle_state()
 
 func _physics_process(delta: float) -> void:
-	
-	if not is_on_floor():
-		velocity += get_gravity() * delta
 		
 	match status:
 		PlayerState.idle:
@@ -52,6 +54,8 @@ func _physics_process(delta: float) -> void:
 			duck_state(delta)
 		PlayerState.slide:
 			slide_state(delta)
+		PlayerState.wall:
+			wall_state(delta)
 		PlayerState.hurt:
 			hurt_state(delta)
 			
@@ -92,6 +96,12 @@ func go_to_slide_state():
 func exit_from_slide_state():
 	set_large_collider()
 	
+func go_to_wall_state():
+	status = PlayerState.wall
+	anim.play("wall")
+	velocity = Vector2.ZERO
+	jump_count = 0
+	
 func go_to_hurt_state():
 	if status == PlayerState.hurt:
 		return
@@ -102,6 +112,7 @@ func go_to_hurt_state():
 	reloadtimer.start()
 	
 func idle_state(delta):
+	apply_gravity(delta)
 	move(delta)
 	if velocity.x != 0:
 		go_to_walk_state()
@@ -116,6 +127,7 @@ func idle_state(delta):
 		return
 	
 func walk_state(delta):
+	apply_gravity(delta)
 	move(delta)
 	if velocity.x == 0:
 		go_to_idle_state()
@@ -135,18 +147,25 @@ func walk_state(delta):
 		return
 		
 func jump_state(delta):
-	move(delta)
+	apply_gravity(delta)
 	
+	if velocity.x == 0:
+		move(delta)
+
+	if is_touching_wall():
+		go_to_wall_state()
+		return
+
 	if Input.is_action_just_pressed("jump") && can_jump():
 		go_to_jump_state()
 		return
-		
+
 	if velocity.y > 0:
 		go_to_fall_state()
 		return
 		
-		
 func fall_state(delta):
+	apply_gravity(delta)
 	move (delta)
 	if Input.is_action_just_pressed("jump") && can_jump():
 		go_to_jump_state()
@@ -160,8 +179,15 @@ func fall_state(delta):
 		else:
 			go_to_walk_state()
 		return
+		
+	if is_touching_wall() && is_on_wall():
+		go_to_wall_state()
+		return
 	
-func duck_state(_delta):
+		
+	
+func duck_state(delta):
+	apply_gravity(delta)
 	update_direction()
 	if Input.is_action_just_released("duck"):
 		exit_from_duck_state()
@@ -169,6 +195,7 @@ func duck_state(_delta):
 		return
 		
 func slide_state(delta):
+	apply_gravity(delta)
 	velocity.x = move_toward(velocity.x, 0, slide_deceleration * delta)
 	
 	if Input.is_action_just_released("duck"):
@@ -181,8 +208,46 @@ func slide_state(delta):
 		go_to_duck_state()
 		return
 		
-func hurt_state(_delta):
-	pass
+func is_touching_wall() -> bool:
+	if ray_left.is_colliding():
+		var normal = ray_left.get_collision_normal()
+		if abs(normal.x) > abs(normal.y):
+			return true
+
+	if ray_right.is_colliding():
+		var normal = ray_right.get_collision_normal()
+		if abs(normal.x) > abs(normal.y):
+			return true
+
+	return false
+	
+func wall_state(delta):
+	
+	velocity.y += wall_acceleration * delta
+	
+	if ray_left.is_colliding():
+		anim.flip_h = false 
+		direction = 1
+	
+	elif ray_right.is_colliding():
+		anim.flip_h = true
+		direction = -1
+	
+	else:
+		go_to_fall_state()
+		return
+		
+	if is_on_floor():
+		go_to_idle_state()
+		return
+		
+	if Input.is_action_just_pressed("jump"):
+		velocity.x = wall_jump_velocity * direction
+		go_to_jump_state()
+		return
+	
+func hurt_state(delta):
+	apply_gravity(delta)
 		
 func move (delta):
 	update_direction()
@@ -192,6 +257,9 @@ func move (delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, deceleration * delta)
 
+func apply_gravity(delta):
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 		
 func update_direction():
 	direction = Input.get_axis("left", "right")
