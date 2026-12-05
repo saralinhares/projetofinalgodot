@@ -161,8 +161,9 @@ collision_layer = 4
 script = ExtResource("1_xcld6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=134989163]
+position = Vector2(0, 0.1)
 sprite_frames = SubResource("SpriteFrames_q16ir")
-animation = &"hurt"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1144125954]
 visible = false

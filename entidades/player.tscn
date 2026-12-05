@@ -12,7 +12,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7xb8y"]
 radius = 5.0
-height = 10.0
+height = 14.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_11m8g"]
 atlas = ExtResource("2_11m8g")
@@ -170,7 +170,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4a1r"]
-size = Vector2(12, 13)
+size = Vector2(12, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=67448136 groups=["player"]]
 collision_layer = 2
@@ -178,15 +178,15 @@ collision_mask = 9
 script = ExtResource("1_le3lr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1300421052 groups=["player"]]
-position = Vector2(0, 2)
 shape = SubResource("CapsuleShape2D_7xb8y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1801411685]
 z_index = 1
 texture_filter = 1
+position = Vector2(-1, 0)
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"fall"
+animation = &"hurt"
 autoplay = "idle"
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
@@ -194,7 +194,7 @@ collision_layer = 2
 collision_mask = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1602923103]
-position = Vector2(0, 0.5)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_m4a1r")
 debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
 
@@ -211,4 +211,5 @@ target_position = Vector2(-4, 0)
 collision_mask = 4
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="reloadtimer" to="." method="_on_reloadtimer_timeout"]

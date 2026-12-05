@@ -18,7 +18,7 @@ const SPINNINGBONE = preload("uid://dud3517kh27h8")
 
 
 
-const SPEED = 10.0
+const SPEED = 7.0
 const JUMP_VELOCITY = -400.0
 
 
@@ -64,7 +64,11 @@ func go_to_hurt_state():
 	
 	
 func walk_state(_delta):
-	velocity.x = SPEED * direction
+	if anim.frame == 3 or anim.frame == 4:
+		velocity.x = SPEED * direction
+		
+	else  :
+		velocity.x = 0
 	
 	if walldetector.is_colliding():
 		scale.x *= -1

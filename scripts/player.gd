@@ -12,6 +12,8 @@ enum PlayerState{
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var hitbox_collision_shape: CollisionShape2D = $hitbox/CollisionShape2D
+
 @onready var reloadtimer: Timer = $reloadtimer
 
 @export var max_speed = 180.0
@@ -23,7 +25,7 @@ const JUMP_VELOCITY = -300.0
 
 var jump_count = 0
 @export var max_jump_count = 2
-var direction = 0
+var direction: float = 0.0
 var status: PlayerState
 @export var player_life := 10
 var knockback_vector := Vector2.ZERO
@@ -91,9 +93,12 @@ func exit_from_slide_state():
 	set_large_collider()
 	
 func go_to_hurt_state():
+	if status == PlayerState.hurt:
+		return
+		
 	status = PlayerState.hurt
 	anim.play("hurt")
-	velocity = Vector2.ZERO
+	velocity.x = 0
 	reloadtimer.start()
 	
 func idle_state(delta):
@@ -207,10 +212,16 @@ func set_small_collider():
 	collision_shape.shape.height = 10
 	collision_shape.position.y = 2
 	
+	hitbox_collision_shape.shape.size.y = 10
+	hitbox_collision_shape.position.y = 2
+	
 func set_large_collider():
 	collision_shape.shape.radius = 6
 	collision_shape.shape.height = 12
 	collision_shape.position.y = 0
+	
+	hitbox_collision_shape.shape.size.y = 15
+	hitbox_collision_shape.position.y = 0.5
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
@@ -219,6 +230,10 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		
 	elif area.is_in_group("lethalarea"):
 		hit_lethal_area()
+		
+func _on_hitbox_body_entered(body: Node2D) -> void:
+		if body.is_in_group("lethalarea"):
+			go_to_hurt_state()
 
 func hit_enemy(area: Area2D):
 	if velocity.y > 0:
@@ -227,18 +242,11 @@ func hit_enemy(area: Area2D):
 		go_to_jump_state()
 	else:
 		#player morre
-		if status != PlayerState.hurt:
-			go_to_hurt_state()
+		go_to_hurt_state()
 			
 	
 func hit_lethal_area():
 	go_to_hurt_state()
-	
-func take_damage():
-	if player_life > 0:
-		player_life -= 1
-	else:
-		queue_free()
 
 
 func _on_reloadtimer_timeout() -> void:
