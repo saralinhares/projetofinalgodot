@@ -148,11 +148,9 @@ func walk_state(delta):
 		
 func jump_state(delta):
 	apply_gravity(delta)
-	
-	if velocity.x == 0:
-		move(delta)
+	move(delta)
 
-	if is_touching_wall():
+	if is_on_wall():
 		go_to_wall_state()
 		return
 
@@ -180,7 +178,7 @@ func fall_state(delta):
 			go_to_walk_state()
 		return
 		
-	if is_touching_wall() && is_on_wall():
+	if is_on_wall():
 		go_to_wall_state()
 		return
 	
@@ -222,25 +220,21 @@ func is_touching_wall() -> bool:
 	return false
 	
 func wall_state(delta):
-	
 	velocity.y += wall_acceleration * delta
-	
-	if ray_left.is_colliding():
-		anim.flip_h = false 
-		direction = 1
-	
-	elif ray_right.is_colliding():
-		anim.flip_h = true
-		direction = -1
-	
-	else:
-		go_to_fall_state()
-		return
-		
+
 	if is_on_floor():
 		go_to_idle_state()
 		return
-		
+
+	var normal = get_wall_normal()
+
+	if normal.x > 0:
+		anim.flip_h = false
+		direction = 1
+	elif normal.x < 0:
+		anim.flip_h = true
+		direction = -1
+
 	if Input.is_action_just_pressed("jump"):
 		velocity.x = wall_jump_velocity * direction
 		go_to_jump_state()
