@@ -246,6 +246,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4a1r"]
 size = Vector2(12, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wlwsy"]
+size = Vector2(12, 11)
+
 [node name="Player" type="CharacterBody2D" unique_id=67448136 groups=["player"]]
 collision_layer = 2
 collision_mask = 9
@@ -261,10 +264,8 @@ texture_filter = 1
 position = Vector2(-1, 0)
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"swimming"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
-frame_progress = 0.16835177
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
 collision_layer = 2
@@ -282,15 +283,32 @@ debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
 visible = false
 position = Vector2(6, 0)
 target_position = Vector2(2, 0)
-collision_mask = 5
+collision_mask = 64
 
 [node name="ray_left" type="RayCast2D" parent="." unique_id=1246815921]
 visible = false
 position = Vector2(-6, 0)
 target_position = Vector2(-2, 0)
-collision_mask = 5
+collision_mask = 64
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1730402547]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1533688055]
+position = Vector2(-1, -1)
+shape = SubResource("RectangleShape2D_wlwsy")
+
+[node name="ray_r" type="RayCast2D" parent="hurtbox" unique_id=1088036222]
+position = Vector2(4, 1)
+target_position = Vector2(4, 0)
+collision_mask = 4
+
+[node name="ray_l" type="RayCast2D" parent="hurtbox" unique_id=2065333671]
+position = Vector2(-6, 1)
+target_position = Vector2(-4, 0)
+collision_mask = 4
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="hitbox" to="." method="_on_hitbox_body_exited"]
 [connection signal="timeout" from="reloadtimer" to="." method="_on_reloadtimer_timeout"]
+[connection signal="body_entered" from="hurtbox" to="." method="_on_hurtbox_body_entered"]

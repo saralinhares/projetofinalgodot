@@ -17,6 +17,9 @@ enum PlayerState{
 @onready var hitbox_collision_shape: CollisionShape2D = $hitbox/CollisionShape2D
 @onready var ray_right: RayCast2D = $ray_right
 @onready var ray_left: RayCast2D = $ray_left
+@onready var ray_r: RayCast2D = $hurtbox/ray_r
+@onready var ray_l: RayCast2D = $hurtbox/ray_l
+
 
 @onready var reloadtimer: Timer = $reloadtimer
 
@@ -36,7 +39,7 @@ var jump_count = 0
 @export var max_jump_count = 2
 var direction: float = 0.0
 var status: PlayerState
-@export var player_life := 10
+var player_life := 10
 var knockback_vector := Vector2.ZERO
 
 
@@ -64,8 +67,11 @@ func _physics_process(delta: float) -> void:
 			swimming_state(delta)
 		PlayerState.hurt:
 			hurt_state(delta)
+	if knockback_vector != Vector2.ZERO:
+		velocity = knockback_vector
 			
 	move_and_slide()
+	
 			
 func go_to_idle_state():
 	status = PlayerState.idle
@@ -162,7 +168,7 @@ func jump_state(delta):
 	apply_gravity(delta)
 	move(delta)
 
-	if is_on_wall():
+	if is_on_wall() and is_touching_wall():
 		go_to_wall_state()
 		return
 
@@ -190,7 +196,7 @@ func fall_state(delta):
 			go_to_walk_state()
 		return
 		
-	if is_on_wall():
+	if is_on_wall() and is_touching_wall():
 		go_to_wall_state()
 		return
 	
@@ -217,6 +223,10 @@ func slide_state(delta):
 		return
 		
 func is_touching_wall() -> bool:
+	print("Ray esquerdo: ", ray_left.get_collider())
+	print("Ray direito: ", ray_right.get_collider())
+	print("Está em uma parede física: ", is_on_wall())
+	
 	if ray_left.is_colliding():
 		var normal = ray_left.get_collision_normal()
 		if abs(normal.x) > abs(normal.y):
@@ -230,6 +240,10 @@ func is_touching_wall() -> bool:
 	return false
 	
 func wall_state(delta):
+	if not is_on_wall() or not is_touching_wall():
+		go_to_fall_state()
+		return
+		
 	velocity.y += wall_acceleration * delta
 
 	if is_on_floor():
@@ -327,6 +341,49 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 			go_to_hurt_state()
 		elif body.is_in_group("water"):
 			go_to_swimming_state()
+			
+
+func _on_hurtbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("lethalarea"):
+		
+		var knockback_direction = sign(global_position.x - body.global_position.x)
+		
+		if knockback_direction == 0:
+			knockback_direction = 1
+			
+			take_damage(Vector2(knockback_direction * 200, -200))
+			
+		elif body.is_in_group("lethalarea"):
+			take_damage(Vector2(0, -200))
+
+			
+
+func take_damage(knockback_force := Vector2.ZERO, duration := 0.25):
+	if Globals.player_life > 0:
+		Globals.player_life -= 1
+	else:
+		queue_free()
+		return
+
+	# Deixa o jogador vermelho
+	anim.modulate = Color(1, 0, 0, 1)
+
+	# Cria o Tween
+	var knockback_tween = get_tree().create_tween()
+	knockback_tween.set_parallel(true)
+
+	# Retorna à cor normal
+	knockback_tween.tween_property(
+		anim, "modulate", Color(1, 1, 1, 1), duration
+	)
+
+	# Aplica o knockback
+	if knockback_force != Vector2.ZERO:
+		knockback_vector = knockback_force
+		
+		knockback_tween.tween_property(
+			self, "knockback_vector", Vector2.ZERO, duration
+		)
 
 func hit_enemy(area: Area2D):
 	if velocity.y > 0:
@@ -350,4 +407,3 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.is_in_group("water"):
 		jump_count = 0
 		go_to_jump_state()
-		

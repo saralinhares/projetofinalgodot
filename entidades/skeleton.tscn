@@ -156,7 +156,7 @@ height = 26.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
 size = Vector2(13, 26)
 
-[node name="skeleton" type="CharacterBody2D" unique_id=1008980153]
+[node name="skeleton" type="CharacterBody2D" unique_id=1008980153 groups=["enemies"]]
 collision_layer = 4
 script = ExtResource("1_xcld6")
 

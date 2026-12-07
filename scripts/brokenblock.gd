@@ -36,7 +36,7 @@ func _on_brokentimer_timeout() -> void:
 	fall_tween.tween_property(self, "global_position", final_position, 0.5)
 	
 	var fade_out_tween = create_tween()
-	fade_out_tween.tween_property(anim, "modulate: a", 0, 0.5)
+	fade_out_tween.tween_property(anim, "modulate", Color(1, 1, 1, 0), 0.5)
 	resettimer.start()
 
 func _on_resettimer_timeout() -> void:
