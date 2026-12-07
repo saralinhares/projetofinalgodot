@@ -8,6 +8,7 @@ enum PlayerState{
 	duck,
 	slide,
 	wall,
+	swimming,
 	hurt
 }
 
@@ -25,6 +26,9 @@ enum PlayerState{
 @export var slide_deceleration = 100
 @export var wall_acceleration = 40
 @export var wall_jump_velocity = 240
+@export var water_max_speed = 100
+@export var water_acceleration = 200
+@export var water_jump_force = -100
 
 const JUMP_VELOCITY = -300.0
 
@@ -56,6 +60,8 @@ func _physics_process(delta: float) -> void:
 			slide_state(delta)
 		PlayerState.wall:
 			wall_state(delta)
+		PlayerState.swimming:
+			swimming_state(delta)
 		PlayerState.hurt:
 			hurt_state(delta)
 			
@@ -102,6 +108,11 @@ func go_to_wall_state():
 	velocity = Vector2.ZERO
 	jump_count = 0
 	
+func go_to_swimming_state():
+	status = PlayerState.swimming
+	anim.play("swimming")
+	velocity.y = min(velocity.y, 150)
+	
 func go_to_hurt_state():
 	if status == PlayerState.hurt:
 		return
@@ -114,16 +125,17 @@ func go_to_hurt_state():
 func idle_state(delta):
 	apply_gravity(delta)
 	move(delta)
-	if velocity.x != 0:
-		go_to_walk_state()
-		return
-		
+	
 	if Input.is_action_just_pressed("jump"):
 		go_to_jump_state()
 		return
 		
 	if Input.is_action_pressed("duck"):
 		go_to_duck_state()
+		return
+		
+	if velocity.x != 0:
+		go_to_walk_state()
 		return
 	
 func walk_state(delta):
@@ -182,8 +194,6 @@ func fall_state(delta):
 		go_to_wall_state()
 		return
 	
-		
-	
 func duck_state(delta):
 	apply_gravity(delta)
 	update_direction()
@@ -240,6 +250,26 @@ func wall_state(delta):
 		go_to_jump_state()
 		return
 	
+func swimming_state(delta):
+	update_direction()
+	
+	if direction:
+		velocity.x = move_toward(velocity.x, water_max_speed * direction, water_acceleration * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, water_acceleration * delta)
+		
+	var vertical_direction = Input.get_axis("jump", "duck")
+	if vertical_direction:
+		velocity.y = move_toward(velocity.y, water_max_speed * vertical_direction, water_acceleration * delta)
+	else:
+		velocity.y = move_toward(velocity.y, 0, water_acceleration * delta)
+	
+	velocity.y += water_acceleration * delta
+	velocity.y = min(velocity.y, water_max_speed)
+	
+	if Input.is_action_just_pressed("jump"):
+		velocity.y = water_jump_force
+	
 func hurt_state(delta):
 	apply_gravity(delta)
 		
@@ -285,7 +315,6 @@ func set_large_collider():
 	hitbox_collision_shape.shape.size.y = 15
 	hitbox_collision_shape.position.y = 0.5
 
-
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemies"):
 		hit_enemy(area)
@@ -296,6 +325,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 		if body.is_in_group("lethalarea"):
 			go_to_hurt_state()
+		elif body.is_in_group("water"):
+			go_to_swimming_state()
 
 func hit_enemy(area: Area2D):
 	if velocity.y > 0:
@@ -313,3 +344,10 @@ func hit_lethal_area():
 
 func _on_reloadtimer_timeout() -> void:
 	get_tree().reload_current_scene()
+
+
+func _on_hitbox_body_exited(body: Node2D) -> void:
+	if body.is_in_group("water"):
+		jump_count = 0
+		go_to_jump_state()
+		

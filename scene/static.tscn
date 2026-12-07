@@ -2,19 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://sadtfe1nwsxb" path="res://entidades/player.tscn" id="1_judws"]
 [ext_resource type="PackedScene" uid="uid://gvglep3al64f" path="res://entidades/camera.tscn" id="2_tflto"]
-[ext_resource type="Texture2D" uid="uid://55w6or6ph2ie" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/5 - Sky_color.png" id="3_ee05j"]
-[ext_resource type="Texture2D" uid="uid://coi6p6ehpncfp" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/1 - Foreground_scenery.png" id="3_tflto"]
-[ext_resource type="Texture2D" uid="uid://btga27atugtn" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/4 - Cloud_cover_2.png" id="4_i8qu8"]
-[ext_resource type="Texture2D" uid="uid://ca8xuymyr32pq" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/3 - Cloud_cover_1.png" id="5_cxxr6"]
-[ext_resource type="Texture2D" uid="uid://bw4vy7l4j2j2f" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/2 - Hills.png" id="6_n6fbp"]
+[ext_resource type="Texture2D" uid="uid://dfxccbdquusl0" path="res://sprites/backgrounds/christmas_village/layer_5_foreground.png" id="3_4wp8s"]
+[ext_resource type="Texture2D" uid="uid://w5r64y6ibas6" path="res://sprites/backgrounds/christmas_village/layer_4_forest.png" id="4_7c40w"]
+[ext_resource type="Texture2D" uid="uid://bmc8fh3eu7655" path="res://sprites/backgrounds/christmas_village/layer_3_hills.png" id="5_spbbt"]
+[ext_resource type="Texture2D" uid="uid://n2k7hct81p03" path="res://sprites/backgrounds/christmas_village/layer_2_mountains.png" id="6_fx4ot"]
+[ext_resource type="Texture2D" uid="uid://t15dx0cx0lmr" path="res://sprites/backgrounds/christmas_village/layer_1_sky.png" id="7_blfw7"]
 [ext_resource type="PackedScene" uid="uid://dv3uvpu0pbntt" path="res://entidades/level_end.tscn" id="8_n6fbp"]
 [ext_resource type="TileSet" uid="uid://d3mor7nt20yx8" path="res://scene/tiles/terrain.tres" id="9_a08fv"]
 [ext_resource type="TileSet" uid="uid://bn5315kxwubbg" path="res://scene/tiles/decoration.tres" id="10_4wp8s"]
 [ext_resource type="Texture2D" uid="uid://codhv7bnbjwsy" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Terrain (16 x 16).png" id="11_a08fv"]
 [ext_resource type="Texture2D" uid="uid://uhgbs5geiidh" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Bubbling_Oil_frames (16 x 32).png" id="12_4wp8s"]
+[ext_resource type="PackedScene" uid="uid://d3lugjeuep2gk" path="res://entidades/brokenblock.tscn" id="13_7c40w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
-size = Vector2(31, 107)
+size = Vector2(31, 250)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wp8s"]
 texture = ExtResource("11_a08fv")
@@ -59,82 +60,117 @@ texture = ExtResource("11_a08fv")
 [sub_resource type="TileSet" id="TileSet_m4a1r"]
 sources/0 = SubResource("TileSetAtlasSource_4wp8s")
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_q16ir"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("12_4wp8s")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7c40w"]
+texture = ExtResource("12_4wp8s")
+0:0/animation_frame_0/duration = 0.1
+0:0/animation_frame_1/duration = 0.1
+0:0/animation_frame_2/duration = 0.1
+0:0/animation_frame_3/duration = 0.1
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 4.2655296, 8, 4.091427, 8, 8, -8, 8)
+0:1/animation_frame_0/duration = 0.1
+0:1/animation_frame_1/duration = 0.1
+0:1/animation_frame_2/duration = 0.1
+0:1/animation_frame_3/duration = 0.1
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_q16ir"]
+physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_7c40w")
 
 [node name="static" type="Node2D" unique_id=183433007]
+metadata/_edit_horizontal_guides_ = [255.0, 255.0]
+metadata/_edit_vertical_guides_ = [575.0]
 
 [node name="Player" parent="." unique_id=67448136 instance=ExtResource("1_judws")]
 position = Vector2(31, 181)
 
 [node name="Camera" parent="Player" unique_id=1841015937 instance=ExtResource("2_tflto")]
+limit_right = 575
+limit_bottom = 255
 
 [node name="Parallax2D" type="ParallaxBackground" parent="." unique_id=1191203996]
 
-[node name="5" type="ParallaxLayer" parent="Parallax2D" unique_id=1600086663]
+[node name="frente" type="ParallaxLayer" parent="Parallax2D" unique_id=47985195]
+position = Vector2(0, -72)
+motion_mirroring = Vector2(600, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/5" unique_id=1907766751]
-scale = Vector2(1.3923612, 1)
-texture = ExtResource("3_ee05j")
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/frente" unique_id=776190183]
+z_index = 4
+position = Vector2(1, -1)
+scale = Vector2(1.3, 1.644)
+texture = ExtResource("3_4wp8s")
 centered = false
 
-[node name="4" type="ParallaxLayer" parent="Parallax2D" unique_id=1544757980]
+[node name="floresta" type="ParallaxLayer" parent="Parallax2D" unique_id=91107324]
+position = Vector2(0, -72)
+motion_mirroring = Vector2(600, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/4" unique_id=1664672821]
-scale = Vector2(1.3923612, 1)
-texture = ExtResource("4_i8qu8")
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/floresta" unique_id=94587017]
+z_index = 3
+position = Vector2(0, 55)
+scale = Vector2(1.3, 1.622)
+texture = ExtResource("4_7c40w")
 centered = false
 
-[node name="3" type="ParallaxLayer" parent="Parallax2D" unique_id=673355603]
+[node name="colina" type="ParallaxLayer" parent="Parallax2D" unique_id=673355603]
+position = Vector2(0, -72)
+motion_mirroring = Vector2(600, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/3" unique_id=1384150415]
-scale = Vector2(1.3923612, 1)
-texture = ExtResource("5_cxxr6")
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/colina" unique_id=1384150415]
+z_index = 5
+position = Vector2(0, 108)
+scale = Vector2(1.3, 0.864)
+texture = ExtResource("5_spbbt")
 centered = false
 
-[node name="2" type="ParallaxLayer" parent="Parallax2D" unique_id=2035567402]
+[node name="montanhas" type="ParallaxLayer" parent="Parallax2D" unique_id=2035567402]
+position = Vector2(0, -72)
+motion_mirroring = Vector2(600, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/2" unique_id=354924145]
-scale = Vector2(1.3923612, 1)
-texture = ExtResource("6_n6fbp")
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/montanhas" unique_id=354924145]
+z_index = 1
+position = Vector2(1, 51)
+scale = Vector2(1.3, 1.265)
+texture = ExtResource("6_fx4ot")
 centered = false
 
-[node name="1" type="ParallaxLayer" parent="Parallax2D" unique_id=369339488]
+[node name="ceu" type="ParallaxLayer" parent="Parallax2D" unique_id=369339488]
+position = Vector2(0, -72)
+motion_mirroring = Vector2(600, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/1" unique_id=1680958346]
-position = Vector2(-6.1035156e-05, 1.9999924)
-scale = Vector2(1.3923612, 1)
-texture = ExtResource("3_tflto")
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/ceu" unique_id=1680958346]
+position = Vector2(-1, 49)
+scale = Vector2(1.3, 1.656)
+texture = ExtResource("7_blfw7")
 centered = false
 
 [node name="level_end" parent="." unique_id=1831387439 instance=ExtResource("8_n6fbp")]
+position = Vector2(566, 182)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="level_end" unique_id=1594552947]
-position = Vector2(584, 154)
+position = Vector2(9, -58)
 shape = SubResource("RectangleShape2D_q16ir")
 
 [node name="tilemaps" type="Node" parent="." unique_id=1322935195]
 
 [node name="terrain" type="TileMapLayer" parent="tilemaps" unique_id=1028413059]
-tile_map_data = PackedByteArray("AAAAAAwAAAABAAMAAAABAAwAAAACAAMAAAACAAwAAAACAAMAAAADAAwAAAACAAMAAAAEAAwAAAACAAMAAAAFAAwAAAACAAMAAAALAAwAAAACAAMAAAAMAAwAAAACAAMAAAANAAwAAAACAAMAAAAOAAwAAAACAAMAAAAPAAwAAAACAAMAAAAQAAwAAAACAAMAAAARAAwAAAACAAMAAAASAAwAAAACAAMAAAATAAwAAAACAAMAAAAUAAwAAAACAAMAAAAVAAwAAAACAAMAAAAWAAwAAAACAAMAAAAXAAwAAAACAAMAAAAYAAwAAAACAAMAAAAZAAwAAAACAAMAAAAaAAwAAAACAAMAAAAbAAwAAAACAAMAAAAcAAwAAAACAAMAAAAdAAwAAAACAAMAAAAeAAwAAAACAAMAAAAfAAwAAAAHAAMAAAALAAgAAAAJAAMAAAAMAAgAAAAKAAMAAAANAAgAAAAKAAMAAAAOAAgAAAANAAMAAAAPAAYAAAAJAAMAAAAQAAYAAAAKAAMAAAARAAYAAAAKAAMAAAASAAYAAAANAAMAAAATAAQAAAAJAAMAAAAUAAQAAAAKAAMAAAAVAAQAAAAKAAMAAAAWAAQAAAANAAMAAAASAAgAAAABAAMAAAASAAsAAAABAAQAAAASAAoAAAADAAUAAAASAAkAAAADAAUAAAATAAgAAAACAAMAAAAUAAgAAAACAAMAAAAVAAgAAAACAAMAAAAWAAgAAAACAAMAAAAXAAgAAAACAAMAAAAYAAgAAAACAAMAAAATAAsAAAAEAAYAAAAUAAsAAAAEAAYAAAAVAAsAAAAEAAYAAAAWAAsAAAAEAAYAAAAXAAsAAAAEAAYAAAAYAAsAAAAEAAYAAAATAAkAAAAEAAQAAAATAAoAAAAEAAQAAAAUAAkAAAAEAAQAAAAUAAoAAAAEAAQAAAAZAAsAAAAEAAYAAAAaAAsAAAAFAAYAAAAZAAgAAAAEAAEAAAAaAAgAAAAFAAEAAAAIAAsAAAAPAAMAAAA=")
+tile_map_data = PackedByteArray("AAAAAAwABQACAAMAAAABAAwABQACAAMAAAACAAwABQACAAMAAAADAAwABQACAAMAAAAEAAwABQACAAMAAAAFAAwABQACAAMAAAAGAAwABQACAAMAAAAHAAwABQACAAMAAAAIAAwABQACAAMAAAAJAAwABQACAAMAAAAKAAwABQAHAAMAAAAQAAwABQABAAMAAAARAAwABQACAAMAAAASAAwABQACAAMAAAATAAwABQACAAMAAAAUAAwABQACAAMAAAAVAAwABQACAAMAAAAWAAwABQACAAMAAAAXAAwABQACAAMAAAAYAAwABQACAAMAAAAZAAwABQACAAMAAAAaAAwABQACAAMAAAAbAAwABQACAAMAAAAcAAwABQACAAMAAAAdAAwABQACAAMAAAAeAAwABQACAAMAAAAfAAwABQACAAMAAAAgAAwABQACAAMAAAAhAAwABQACAAMAAAAiAAwABQACAAMAAAAjAAwABQAHAAMAAAAAAA0ABQAEAAQAAAAAAA4ABQAEAAQAAAAAAA8ABQAEAAYAAAABAA0ABQAEAAQAAAABAA4ABQAEAAQAAAABAA8ABQAEAAYAAAACAA0ABQAEAAQAAAACAA4ABQAEAAQAAAACAA8ABQAEAAYAAAADAA0ABQAEAAQAAAADAA4ABQAEAAQAAAADAA8ABQAEAAYAAAAEAA0ABQAEAAQAAAAEAA4ABQAEAAQAAAAEAA8ABQAEAAYAAAAFAA0ABQAEAAQAAAAFAA4ABQAEAAQAAAAFAA8ABQAEAAYAAAAGAA0ABQAEAAQAAAAGAA4ABQAEAAQAAAAGAA8ABQAEAAYAAAAHAA0ABQAEAAQAAAAHAA4ABQAEAAQAAAAHAA8ABQAEAAYAAAAIAA0ABQAEAAQAAAAIAA4ABQAEAAQAAAAIAA8ABQAEAAYAAAAJAA0ABQAEAAQAAAAJAA4ABQAEAAQAAAAJAA8ABQAEAAYAAAAKAA0ABQAFAAUAAAAKAA4ABQAFAAMAAAAKAA8ABQAEAAYAAAALAA8ABQAEAAYAAAAMAA8ABQAEAAYAAAANAA8ABQAEAAYAAAAOAA8ABQAEAAYAAAAPAA8ABQAEAAYAAAAQAA0ABQADAAUAAAAQAA4ABQADAAMAAAAQAA8ABQAEAAYAAAARAA0ABQAEAAQAAAARAA4ABQAEAAQAAAARAA8ABQAEAAYAAAASAA0ABQAEAAQAAAASAA4ABQAEAAQAAAASAA8ABQAEAAYAAAATAA0ABQAEAAQAAAATAA4ABQAEAAQAAAATAA8ABQAEAAYAAAAUAA0ABQAEAAQAAAAUAA4ABQAEAAQAAAAUAA8ABQAEAAYAAAAVAA0ABQAEAAQAAAAVAA4ABQAEAAQAAAAVAA8ABQAEAAYAAAAWAA0ABQAEAAQAAAAWAA4ABQAEAAQAAAAWAA8ABQAEAAYAAAAXAA0ABQAEAAQAAAAXAA4ABQAEAAQAAAAXAA8ABQAEAAYAAAAYAA0ABQAEAAQAAAAYAA4ABQAEAAQAAAAYAA8ABQAEAAYAAAAZAA0ABQAEAAQAAAAZAA4ABQAEAAQAAAAZAA8ABQAEAAYAAAAaAA0ABQAEAAQAAAAaAA4ABQAEAAQAAAAaAA8ABQAEAAYAAAAbAA0ABQAEAAQAAAAbAA4ABQAEAAQAAAAbAA8ABQAEAAYAAAAcAA0ABQAEAAQAAAAcAA4ABQAEAAQAAAAcAA8ABQAEAAYAAAAdAA0ABQAEAAQAAAAdAA4ABQAEAAQAAAAdAA8ABQAEAAYAAAAeAA0ABQAEAAQAAAAeAA4ABQAEAAQAAAAeAA8ABQAEAAYAAAAfAA0ABQAEAAQAAAAfAA4ABQAEAAQAAAAfAA8ABQAEAAYAAAAgAA0ABQAEAAQAAAAgAA4ABQAEAAQAAAAgAA8ABQAEAAYAAAAhAA0ABQAEAAQAAAAhAA4ABQAEAAQAAAAhAA8ABQAEAAYAAAAiAA0ABQAEAAQAAAAiAA4ABQAEAAQAAAAiAA8ABQAEAAYAAAAjAA0ABQAFAAUAAAAjAA4ABQAFAAUAAAAjAA8ABQAHAAQAAAALAA4ABQACAAMAAAAMAA4ABQACAAMAAAANAA4ABQACAAMAAAAOAA4ABQACAAMAAAAPAA4ABQACAAMAAAA=")
 tile_set = ExtResource("9_a08fv")
 
 [node name="decoration" type="TileMapLayer" parent="tilemaps" unique_id=436334158]
+tile_map_data = PackedByteArray("AAAhAAsAAwADAAUAAAA=")
 tile_set = ExtResource("10_4wp8s")
 
 [node name="faketerrain" type="TileMapLayer" parent="tilemaps" unique_id=1809375928]
-tile_map_data = PackedByteArray("AAAZAAgAAAACAAMAAAAaAAgAAAAHAAMAAAAZAAsAAAAEAAYAAAAaAAsAAAAHAAQAAAAaAAkAAAAFAAUAAAAaAAoAAAAFAAUAAAAZAAkAAAAEAAMAAAAZAAoAAAAEAAMAAAA=")
 tile_set = SubResource("TileSet_m4a1r")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=404337280]
-position = Vector2(439.75, 191)
-scale = Vector2(13.7578125, 1)
-sprite_frames = SubResource("SpriteFrames_q16ir")
+[node name="oleo" type="TileMapLayer" parent="tilemaps" unique_id=906311874 groups=["lethalarea"]]
+z_index = 2
+tile_map_data = PackedByteArray("AAAKAAwAAAAAAAAAAAAKAA0AAAAAAAEAAAALAAwAAAAAAAAAAAALAA0AAAAAAAEAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAEAAAANAAwAAAAAAAAAAAANAA0AAAAAAAEAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAEAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAEAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_q16ir")
+
+[node name="brokenblock" parent="." unique_id=1676429239 instance=ExtResource("13_7c40w")]
+position = Vector2(219, 180)

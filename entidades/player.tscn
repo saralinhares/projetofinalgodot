@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d2rtmbid026fo" path="res://sprites/1 - Penguin/Lying_On_Ground (16 x 16).png" id="3_kd8fs"]
 [ext_resource type="Texture2D" uid="uid://b010le5fdxt4v" path="res://sprites/1 - Penguin/Waddling (16 x 16).png" id="3_kp4u0"]
 [ext_resource type="Texture2D" uid="uid://csermfdd7s5wd" path="res://sprites/1 - Penguin/Belly_Sliding (16 x 16).png" id="6_7y4ih"]
+[ext_resource type="Texture2D" uid="uid://dmi2417mcfqbi" path="res://sprites/1 - Penguin/Swimming (16 x 16).png" id="9_wlwsy"]
 [ext_resource type="Texture2D" uid="uid://557blbgynafc" path="res://sprites/1 - Penguin/Wall_Slide (16x16).png" id="10_kd8fs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7xb8y"]
@@ -50,6 +51,22 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_1bqy4"]
 atlas = ExtResource("6_7y4ih")
 region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6td8g"]
+atlas = ExtResource("9_wlwsy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1dl2"]
+atlas = ExtResource("9_wlwsy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l66pl"]
+atlas = ExtResource("9_wlwsy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0nbo"]
+atlas = ExtResource("9_wlwsy")
+region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7y4ih"]
 atlas = ExtResource("3_kp4u0")
@@ -164,6 +181,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_6td8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1dl2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l66pl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0nbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l66pl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0nbo")
+}],
+"loop": 1,
+"name": &"swimming",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_7y4ih")
 }, {
 "duration": 1.0,
@@ -221,12 +261,14 @@ texture_filter = 1
 position = Vector2(-1, 0)
 scale = Vector2(1.0000001, 0.87499994)
 sprite_frames = SubResource("SpriteFrames_m4a1r")
-animation = &"fall"
+animation = &"swimming"
 autoplay = "idle"
+frame = 3
+frame_progress = 0.16835177
 
 [node name="hitbox" type="Area2D" parent="." unique_id=422111687]
 collision_layer = 2
-collision_mask = 20
+collision_mask = 52
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1602923103]
 visible = false
@@ -237,15 +279,18 @@ debug_color = Color(0.9147279, 8.586526e-05, 0.7170668, 0.41960785)
 [node name="reloadtimer" type="Timer" parent="." unique_id=1519212286]
 
 [node name="ray_right" type="RayCast2D" parent="." unique_id=1453299947]
+visible = false
 position = Vector2(6, 0)
 target_position = Vector2(2, 0)
 collision_mask = 5
 
 [node name="ray_left" type="RayCast2D" parent="." unique_id=1246815921]
+visible = false
 position = Vector2(-6, 0)
 target_position = Vector2(-2, 0)
 collision_mask = 5
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="hitbox" to="." method="_on_hitbox_body_exited"]
 [connection signal="timeout" from="reloadtimer" to="." method="_on_reloadtimer_timeout"]

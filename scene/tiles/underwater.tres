@@ -1,0 +1,17 @@
+[gd_resource type="TileSet" format=3 uid="uid://drwn8rbrw55wg"]
+
+[ext_resource type="Texture2D" uid="uid://dx0nuqin7pg7r" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Water_frames (16 x 32).png" id="1_7rlrm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xflqb"]
+texture = ExtResource("1_7rlrm")
+0:0/animation_frame_0/duration = 0.3
+0:0/animation_frame_1/duration = 0.3
+0:0/0 = 0
+0:1/animation_frame_0/duration = 0.3
+0:1/animation_frame_1/duration = 0.3
+0:1/0 = 0
+
+[resource]
+physics_layer_0/collision_layer = 32
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_xflqb")

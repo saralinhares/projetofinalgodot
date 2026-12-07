@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://d3lugjeuep2gk"]
+
+[ext_resource type="Script" uid="uid://m238w4pcui7" path="res://scripts/brokenblock.gd" id="1_fxync"]
+[ext_resource type="Texture2D" uid="uid://cu7588cc830wy" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Blocks (16 x 16).png" id="1_p3uck"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxync"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt038"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ho6jh"]
+atlas = ExtResource("1_p3uck")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q16ir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxync")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt038")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ho6jh")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4a1r"]
+size = Vector2(16, 2)
+
+[node name="brokenblock" type="StaticBody2D" unique_id=1676429239]
+collision_mask = 2
+script = ExtResource("1_fxync")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1876751778]
+shape = SubResource("RectangleShape2D_q16ir")
+one_way_collision = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=957936794]
+sprite_frames = SubResource("SpriteFrames_q16ir")
+autoplay = "default"
+
+[node name="brokentimer" type="Timer" parent="." unique_id=220794043]
+one_shot = true
+
+[node name="resettimer" type="Timer" parent="." unique_id=1451599379]
+wait_time = 5.0
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1020760676]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1929840553]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_m4a1r")
+debug_color = Color(0.7155566, 0.32549328, 0.89383894, 0.41960785)
+
+[connection signal="timeout" from="brokentimer" to="." method="_on_brokentimer_timeout"]
+[connection signal="timeout" from="resettimer" to="." method="_on_resettimer_timeout"]
