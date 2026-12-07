@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://c74bdec2gigdc"]
+
+[ext_resource type="Script" uid="uid://div8p1m1rrvne" path="res://scripts/hud_manager.gd" id="1_lky30"]
+[ext_resource type="Texture2D" uid="uid://cl1gttfi1ypc7" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/00_Coin-Sprites.png" id="2_qy82l"]
+[ext_resource type="Texture2D" uid="uid://c4eumspaa1oqi" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/01_Coin-Sprites.png" id="3_sjh6b"]
+[ext_resource type="Texture2D" uid="uid://banlpa7bmkqsx" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/02_Coin-Sprites.png" id="4_xphas"]
+[ext_resource type="Texture2D" uid="uid://bg6y1ytx0og2w" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/03_Coin-Sprites.png" id="5_kc6cu"]
+[ext_resource type="FontFile" uid="uid://btd858bq7gjk7" path="res://fonts/fonte/RevMiniPixel.ttf" id="6_62he3"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_dki5c"]
+frames = 4
+speed_scale = 3.0
+frame_0/texture = ExtResource("2_qy82l")
+frame_1/texture = ExtResource("3_sjh6b")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("4_xphas")
+frame_2/duration = 1.0
+frame_3/texture = ExtResource("5_kc6cu")
+frame_3/duration = 1.0
+
+[node name="hud" type="CanvasLayer" unique_id=145764248]
+
+[node name="control" type="Control" parent="." unique_id=1668082982]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lky30")
+
+[node name="container" type="MarginContainer" parent="control" unique_id=715340936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 10.0
+offset_right = -1.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="coinscontainer" type="HBoxContainer" parent="control/container" unique_id=486723128]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="coinsicon" type="TextureRect" parent="control/container/coinscontainer" unique_id=502679866]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AnimatedTexture_dki5c")
+
+[node name="coins counter" type="Label" parent="control/container/coinscontainer" unique_id=1271581636]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_62he3")
+theme_override_font_sizes/font_size = 8
+text = "0000"
+vertical_alignment = 1
+
+[node name="scorecontainer" type="HBoxContainer" parent="control/container" unique_id=1472438032]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="scorelabel" type="Label" parent="control/container/scorecontainer" unique_id=1572440429]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_62he3")
+theme_override_font_sizes/font_size = 8
+text = "SCORE:"
+vertical_alignment = 1
+
+[node name="scorecounter" type="Label" parent="control/container/scorecontainer" unique_id=772419298]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("6_62he3")
+theme_override_font_sizes/font_size = 8
+text = "000000"
+vertical_alignment = 1

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="projetofinal"
-run/main_scene="uid://coc8vlsq4nqw8"
+run/main_scene="uid://d3l865klu3ndd"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Globals="*uid://crslvhmfu373d"
+Transition="*uid://dw22adyu2wblg"
 
 [display]
 
@@ -69,7 +70,6 @@ duck={
 2d_physics/layer_4="level_"
 2d_physics/layer_5="lethal_area"
 2d_physics/layer_6="water"
-2d_physics/layer_7="wallclimb"
 
 [physics]
 

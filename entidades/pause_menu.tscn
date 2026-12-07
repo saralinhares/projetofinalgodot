@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cslu0a40nf3ai"]
+
+[ext_resource type="Theme" uid="uid://cktgsctyveqf6" path="res://pause_menu.tres" id="1_i0ga5"]
+[ext_resource type="Script" uid="uid://bushu7ei5eyn6" path="res://scripts/pause_menu.gd" id="1_jn0dm"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_13fwv"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_jn0dm"]
+events = [SubResource("InputEventAction_13fwv")]
+
+[node name="pause_menu" type="CanvasLayer" unique_id=1790667887]
+process_mode = 3
+script = ExtResource("1_jn0dm")
+
+[node name="bg_overlay" type="ColorRect" parent="." unique_id=1207109580]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.25490198)
+
+[node name="menu_holder" type="VBoxContainer" parent="." unique_id=502701471]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -33.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="resume_btn" type="Button" parent="menu_holder" unique_id=2075368548]
+layout_mode = 2
+theme = ExtResource("1_i0ga5")
+shortcut = SubResource("Shortcut_jn0dm")
+text = "RESUME"
+
+[node name="quit_btn" type="Button" parent="menu_holder" unique_id=916956520]
+layout_mode = 2
+theme = ExtResource("1_i0ga5")
+text = "QUIT GAME"
+
+[connection signal="pressed" from="menu_holder/resume_btn" to="." method="_on_resume_btn_pressed"]
+[connection signal="pressed" from="menu_holder/quit_btn" to="." method="_on_quit_btn_pressed"]

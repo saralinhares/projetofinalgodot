@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://bc7uvtil50ey4" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/3 - Tropics/Tropics_entities (16 x 16).png" id="3_i8hgp"]
 [ext_resource type="Texture2D" uid="uid://bmnkdra86b0ua" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/House (112 x 96).png" id="3_um42i"]
 [ext_resource type="Texture2D" uid="uid://cyrhmd58fcpgt" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Extra_plants (16 x 16).png" id="5_um42i"]
+[ext_resource type="Texture2D" uid="uid://cu7588cc830wy" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Blocks (16 x 16).png" id="6_nwytf"]
+[ext_resource type="Texture2D" uid="uid://cjf5b88ehr5gc" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Rock_shape (16 x 16).png" id="7_v0uwg"]
+[ext_resource type="Texture2D" uid="uid://dqlani67wlqut" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/5 - Misc. universal tiles/Snack_machine_Bench_Trash_bin (16 x 16).png" id="8_arxcr"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_y7687"]
 tile_data = PackedInt32Array(0, 65536, 5, 65536, 327680, 5, 1, 327680, 1, 65537, 655360, 5, 2, 589824, 1, 65538, 655360, 5, 65539, 720896, 5, 65540, 786432, 5)
@@ -83,7 +86,6 @@ texture = ExtResource("3_i8hgp")
 14:8/0 = 0
 1:1/size_in_atlas = Vector2i(4, 5)
 1:1/0 = 0
-1:1/0/texture_origin = Vector2i(0, -1)
 12:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y7687"]
@@ -91,18 +93,12 @@ texture = ExtResource("1_rdgg4")
 1:1/0 = 0
 2:1/0 = 0
 3:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
 9:1/0 = 0
 10:1/0 = 0
 11:1/0 = 0
 1:2/0 = 0
 2:2/0 = 0
 3:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
 9:2/0 = 0
 10:2/0 = 0
 11:2/0 = 0
@@ -112,9 +108,6 @@ texture = ExtResource("1_rdgg4")
 1:3/0 = 0
 2:3/0 = 0
 3:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
 9:3/0 = 0
 10:3/0 = 0
 11:3/0 = 0
@@ -135,15 +128,15 @@ texture = ExtResource("1_rdgg4")
 14:5/0 = 0
 16:5/0 = 0
 18:5/0 = 0
+5:1/size_in_atlas = Vector2i(3, 3)
+5:1/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yq8tf"]
 texture = ExtResource("3_um42i")
-texture_region_size = Vector2i(16, 21)
+texture_region_size = Vector2i(16, 24)
 0:0/size_in_atlas = Vector2i(7, 4)
-0:0/next_alternative_id = 2
-0:0/animation_separation = Vector2i(0, 1)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(-53, 17)
+0:0/0/texture_origin = Vector2i(0, -9)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e4ucg"]
 texture = ExtResource("5_um42i")
@@ -165,6 +158,36 @@ texture = ExtResource("5_um42i")
 7:3/0 = 0
 8:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_abmlo"]
+texture = ExtResource("6_nwytf")
+1:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+7:1/0 = 0
+9:1/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+1:3/size_in_atlas = Vector2i(2, 2)
+1:3/0 = 0
+4:3/size_in_atlas = Vector2i(1, 2)
+4:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h6c11"]
+texture = ExtResource("7_v0uwg")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c8o3r"]
+texture = ExtResource("8_arxcr")
+6:2/0 = 0
+1:1/size_in_atlas = Vector2i(2, 2)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, 8)
+3:1/size_in_atlas = Vector2i(3, 2)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, 8)
+
 [resource]
 sources/0 = SubResource("TileSetAtlasSource_ll5lq")
 sources/1 = SubResource("TileSetAtlasSource_17rxn")
@@ -172,4 +195,7 @@ sources/4 = SubResource("TileSetAtlasSource_yq8tf")
 sources/2 = SubResource("TileSetAtlasSource_um42i")
 sources/3 = SubResource("TileSetAtlasSource_y7687")
 sources/5 = SubResource("TileSetAtlasSource_e4ucg")
+sources/6 = SubResource("TileSetAtlasSource_abmlo")
+sources/7 = SubResource("TileSetAtlasSource_h6c11")
+sources/8 = SubResource("TileSetAtlasSource_c8o3r")
 pattern_0 = SubResource("TileMapPattern_y7687")

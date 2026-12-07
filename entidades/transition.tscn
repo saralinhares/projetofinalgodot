@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dw22adyu2wblg"]
+
+[ext_resource type="Script" uid="uid://bsu4ukw52aibn" path="res://entidades/transition.gd" id="1_ssk14"]
+
+[node name="transition" type="Control" unique_id=987869765]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ssk14")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1549111271]
+
+[node name="fade" type="ColorRect" parent="CanvasLayer" unique_id=439410251]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

@@ -16,13 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://c3j5opb23vb6n" path="res://entidades/coin.tscn" id="14_boiax"]
 [ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="14_ja8kk"]
 [ext_resource type="PackedScene" uid="uid://bphlk02sm24n2" path="res://entidades/moving_platform.tscn" id="15_boiax"]
-[ext_resource type="Script" uid="uid://div8p1m1rrvne" path="res://scripts/hud_manager.gd" id="16_kuygm"]
-[ext_resource type="Texture2D" uid="uid://cl1gttfi1ypc7" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/00_Coin-Sprites.png" id="16_ysu3w"]
-[ext_resource type="Texture2D" uid="uid://c4eumspaa1oqi" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/01_Coin-Sprites.png" id="17_dki5c"]
-[ext_resource type="Texture2D" uid="uid://banlpa7bmkqsx" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/02_Coin-Sprites.png" id="18_cvgm6"]
-[ext_resource type="Texture2D" uid="uid://bg6y1ytx0og2w" path="res://sprites/Mini FX, Items & UI/Common Pick-ups/03_Coin-Sprites.png" id="19_kuygm"]
-[ext_resource type="FontFile" uid="uid://btd858bq7gjk7" path="res://fonts/fonte/RevMiniPixel.ttf" id="20_dki5c"]
-[ext_resource type="Texture2D" uid="uid://bl5xjupvmaw2r" path="res://sprites/1 - Penguin/Jump (16 x 16).png" id="22_xw4on"]
+[ext_resource type="PackedScene" uid="uid://c74bdec2gigdc" path="res://scene/hud.tscn" id="17_ysu3w"]
+[ext_resource type="PackedScene" uid="uid://ham4e02mbkor" path="res://scene/limit.tscn" id="18_dki5c"]
 [ext_resource type="PackedScene" uid="uid://d3lugjeuep2gk" path="res://entidades/brokenblock.tscn" id="24_bqdkd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jxvlp"]
@@ -70,20 +65,6 @@ sources/0 = SubResource("TileSetAtlasSource_jxvlp")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64es3"]
 size = Vector2(20, 209)
-
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_dki5c"]
-frames = 4
-speed_scale = 3.0
-frame_0/texture = ExtResource("16_ysu3w")
-frame_1/texture = ExtResource("17_dki5c")
-frame_1/duration = 1.0
-frame_2/texture = ExtResource("18_cvgm6")
-frame_2/duration = 1.0
-frame_3/texture = ExtResource("19_kuygm")
-frame_3/duration = 1.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
-size = Vector2(20, 213)
 
 [node name="forest" type="Node2D" unique_id=1210657523]
 metadata/_edit_vertical_guides_ = [832.0, 7.0, 839.0]
@@ -239,140 +220,29 @@ position = Vector2(48, 181)
 [node name="moving_platform" parent="." unique_id=460426475 instance=ExtResource("15_boiax")]
 position = Vector2(575, 129)
 
-[node name="hud" type="CanvasLayer" parent="." unique_id=633950075]
+[node name="hud" parent="." unique_id=145764248 instance=ExtResource("17_ysu3w")]
 
-[node name="control" type="Control" parent="hud" unique_id=815973745]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -12.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("16_kuygm")
-
-[node name="container" type="MarginContainer" parent="hud/control" unique_id=1328127941]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = 10.0
-offset_right = -1.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="coinscontainer" type="HBoxContainer" parent="hud/control/container" unique_id=1481303236]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="coinsicon" type="TextureRect" parent="hud/control/container/coinscontainer" unique_id=1061541220]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-texture = SubResource("AnimatedTexture_dki5c")
-
-[node name="coins counter" type="Label" parent="hud/control/container/coinscontainer" unique_id=585048041]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "0000"
-vertical_alignment = 1
-
-[node name="timercontainer" type="HBoxContainer" parent="hud/control/container" unique_id=1695120404]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-
-[node name="timerlabel" type="Label" parent="hud/control/container/timercontainer" unique_id=1377721393]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "TIME:"
-vertical_alignment = 1
-
-[node name="timercounter" type="Label" parent="hud/control/container/timercontainer" unique_id=1806506011]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "00:00"
-vertical_alignment = 1
-
-[node name="scorecontainer" type="HBoxContainer" parent="hud/control/container" unique_id=394952304]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-
-[node name="scorelabel" type="Label" parent="hud/control/container/scorecontainer" unique_id=1742619537]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "SCORE:"
-vertical_alignment = 1
-
-[node name="scorecounter" type="Label" parent="hud/control/container/scorecontainer" unique_id=1501813580]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "000000"
-vertical_alignment = 1
-
-[node name="lifecontainer" type="HBoxContainer" parent="hud/control/container" unique_id=292041388]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-
-[node name="lifeicon" type="TextureRect" parent="hud/control/container/lifecontainer" unique_id=936479144]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-texture = ExtResource("22_xw4on")
-
-[node name="lifeseparator" type="Label" parent="hud/control/container/lifecontainer" unique_id=89352167]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "X
-"
-vertical_alignment = 1
-
-[node name="lifecounter" type="Label" parent="hud/control/container/lifecontainer" unique_id=487696833]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("20_dki5c")
-theme_override_font_sizes/font_size = 8
-text = "03
-"
-vertical_alignment = 1
-
-[node name="limit" type="StaticBody2D" parent="." unique_id=249670093]
-collision_mask = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="limit" unique_id=59594840]
-position = Vector2(-9, 95)
-shape = SubResource("RectangleShape2D_q16ir")
+[node name="limit" parent="." unique_id=1385774612 instance=ExtResource("18_dki5c")]
 
 [node name="brokenblock" parent="." unique_id=1676429239 instance=ExtResource("24_bqdkd")]
 position = Vector2(222, 154)
+
+[node name="coin" parent="." unique_id=1603806220 instance=ExtResource("14_boiax")]
+position = Vector2(668, 146)
+
+[node name="coin2" parent="." unique_id=343756104 instance=ExtResource("14_boiax")]
+position = Vector2(429, 81)
+
+[node name="coin3" parent="." unique_id=1362942369 instance=ExtResource("14_boiax")]
+position = Vector2(464, 57)
+
+[node name="coin4" parent="." unique_id=708669654 instance=ExtResource("14_boiax")]
+position = Vector2(556, 180)
+
+[node name="coin5" parent="." unique_id=1139203118 instance=ExtResource("14_boiax")]
+position = Vector2(573, 107)
+
+[node name="coin6" parent="." unique_id=1816036516 instance=ExtResource("14_boiax")]
+position = Vector2(686, 65)
 
 [editable path="level_end"]

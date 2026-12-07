@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bshp14y5ogeym"]
+
+[ext_resource type="Script" uid="uid://cs5f6brcb130b" path="res://scripts/endmenu.gd" id="1_1vi4f"]
+[ext_resource type="FontFile" uid="uid://btd858bq7gjk7" path="res://fonts/fonte/RevMiniPixel.ttf" id="2_xgitc"]
+[ext_resource type="Theme" uid="uid://dqoovgi4y38q" path="res://reiniciar.tres" id="3_l6hyx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6hyx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6m1qq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgitc"]
+bg_color = Color(1, 1, 1, 0.09803922)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_61w2m"]
+
+[sub_resource type="Theme" id="Theme_1vi4f"]
+Button/styles/disabled = SubResource("StyleBoxFlat_l6hyx")
+Button/styles/hover = SubResource("StyleBoxFlat_6m1qq")
+Button/styles/normal = SubResource("StyleBoxFlat_xgitc")
+Button/styles/pressed = SubResource("StyleBoxFlat_61w2m")
+
+[node name="endmenu" type="Control" unique_id=1276240977]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1vi4f")
+script = ExtResource("1_1vi4f")
+
+[node name="background" type="ColorRect" parent="." unique_id=1323518244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.25490198)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1250784420]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -55.5
+offset_right = 135.0
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=476718594]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_xgitc")
+theme_override_font_sizes/font_size = 30
+text = "FIM DE JOGO	."
+horizontal_alignment = 1
+
+[node name="buttons" type="HBoxContainer" parent="VBoxContainer" unique_id=478476822]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="reiniciar" type="Button" parent="VBoxContainer/buttons" unique_id=2130793224]
+layout_mode = 2
+theme = ExtResource("3_l6hyx")
+text = "Jogar novamente"
+
+[node name="menuprincipal" type="Button" parent="VBoxContainer/buttons" unique_id=563113745]
+layout_mode = 2
+theme = ExtResource("3_l6hyx")
+text = "Voltar ao menu"
+
+[node name="sair" type="Button" parent="VBoxContainer/buttons" unique_id=1239050433]
+layout_mode = 2
+theme = ExtResource("3_l6hyx")
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/buttons/reiniciar" to="." method="_on_playagain_pressed"]
+[connection signal="pressed" from="VBoxContainer/buttons/menuprincipal" to="." method="_on_mainmenu_pressed"]

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d3l865klu3ndd"]
 
-[ext_resource type="FontFile" uid="uid://gi6ck80avjt6" path="res://fonts/fonte/PixelifySans-VariableFont_wght.ttf" id="1_8qxa6"]
+[ext_resource type="Script" uid="uid://b3i1lbqbg1gh3" path="res://scripts/menu_principal.gd" id="1_mv516"]
 [ext_resource type="FontFile" uid="uid://d0mg2jwqjcwtq" path="res://fonts/fonte/Press_Start_2P/PressStart2P-Regular.ttf" id="1_xmk0i"]
 [ext_resource type="Texture2D" uid="uid://cimmjni1dmfbj" path="res://sprites/Seasonal Tilesets/Seasonal Tilesets/1 - Grassland/Background parts/_Complete_static_BG_(288 x 208).png" id="2_xmk0i"]
+[ext_resource type="FontFile" uid="uid://btd858bq7gjk7" path="res://fonts/fonte/RevMiniPixel.ttf" id="3_mv516"]
 [ext_resource type="Script" uid="uid://dpfxfykhr4aji" path="res://scripts/button.gd" id="3_sbr5f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uy4jo"]
@@ -28,6 +29,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_mv516")
 
 [node name="Label" type="Label" parent="." unique_id=1849227209]
 layout_mode = 0
@@ -43,9 +45,9 @@ theme_override_constants/shadow_offset_y = 5
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_xmk0i")
 theme_override_font_sizes/font_size = 18
-text = "  KOWALSKI
+text = "  ANÁLISE
 
-  ANÁLISE"
+  KOWALSKI"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=802339826]
@@ -57,7 +59,7 @@ offset_bottom = 190.0
 theme_override_colors/font_color = Color(0.9740841, 0.8795829, 0.37319395, 1)
 theme_override_colors/font_pressed_color = Color(0.86074567, 0.74725276, 0.45645177, 1)
 theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
-theme_override_fonts/font = ExtResource("1_8qxa6")
+theme_override_fonts/font = ExtResource("3_mv516")
 theme_override_styles/normal = SubResource("StyleBoxFlat_uy4jo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4w44i")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4oqu5")
@@ -70,4 +72,5 @@ position = Vector2(199.99998, 103)
 scale = Vector2(1.3836805, 1)
 texture = ExtResource("2_xmk0i")
 
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
