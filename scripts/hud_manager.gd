@@ -1,9 +1,8 @@
 extends Control
 
 @onready var coins_counter: Label = $"container/coinscontainer/coins counter" as Label
-@onready var timercounter: Label = $container/timercontainer/timercounter as Label
 @onready var scorecounter: Label = $container/scorecontainer/scorecounter as Label
-@onready var lifecounter: Label = $container/lifecontainer/lifecounter as Label
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -86,5 +86,7 @@ layout_mode = 2
 theme = ExtResource("3_l6hyx")
 text = "Quit"
 
-[connection signal="pressed" from="VBoxContainer/buttons/reiniciar" to="." method="_on_playagain_pressed"]
+[connection signal="pressed" from="VBoxContainer/buttons/reiniciar" to="." method="_on_reiniciar_pressed"]
 [connection signal="pressed" from="VBoxContainer/buttons/menuprincipal" to="." method="_on_mainmenu_pressed"]
+[connection signal="pressed" from="VBoxContainer/buttons/menuprincipal" to="." method="_on_menuprincipal_pressed"]
+[connection signal="pressed" from="VBoxContainer/buttons/sair" to="." method="_on_sair_pressed"]

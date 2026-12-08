@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c3j5opb23vb6n" path="res://entidades/coin.tscn" id="13_tmyho"]
 [ext_resource type="PackedScene" uid="uid://d3lugjeuep2gk" path="res://entidades/brokenblock.tscn" id="14_hnm4a"]
 [ext_resource type="PackedScene" uid="uid://cslu0a40nf3ai" path="res://entidades/pause_menu.tscn" id="15_a0bac"]
+[ext_resource type="PackedScene" uid="uid://cmkp70dof4dmi" path="res://entidades/skeleton.tscn" id="16_tmyho"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q16ir"]
 size = Vector2(20, 220)
@@ -140,3 +141,9 @@ position = Vector2(322, 145)
 
 [node name="coin9" parent="." unique_id=535197406 instance=ExtResource("13_tmyho")]
 position = Vector2(371, 145)
+
+[node name="skeleton" parent="." unique_id=1008980153 instance=ExtResource("16_tmyho")]
+position = Vector2(222, 142)
+
+[node name="skeleton2" parent="." unique_id=1219598967 instance=ExtResource("16_tmyho")]
+position = Vector2(600, 145)
